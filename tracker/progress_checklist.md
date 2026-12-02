@@ -3,7 +3,7 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Create the GitHub repository and push the first commit (Prompt 3.2), following the steps given in chat on 2026-12-02.
+1. Commit and push today's log updates (end-of-session routine, Prompt 3.3).
 2. Finish the provenance record (Part 4): EIA release date, file address, download date and clicks.
 3. Start Part 5: audit the raw data (Prompt 5.1).
 4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
@@ -39,7 +39,7 @@ Ticked only when the checkpoint has actually passed.
 
 **Part 3. Workspace and GitHub**
 - [x] Folder layout, CLAUDE.md, .gitignore, documentation files
-- [ ] Git repository + public GitHub repo, first push (Prompt 3.2)
+- [x] Git repository + public GitHub repo, first push (Prompt 3.2), 2026-12-02: https://github.com/trevorschroeder3605-max/buan314-370-project-schroeder
 - [ ] Prompt log gains an entry without being asked
 
 **Part 4. Collect data and provenance**

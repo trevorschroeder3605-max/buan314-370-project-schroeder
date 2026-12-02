@@ -18,7 +18,7 @@ Decisions are Trevor's. The assistant logs them when they're made; suggestions i
 
 - The project folder name ends in a space ("Descriptive analytics project "). Open the project with the .Rproj file so paths are relative.
 - The assistant in claude.ai chat can read and write this folder but can't run R. R scripts run on the Mac (RStudio or Claude Code).
-- Git is not set up yet (Prompt 3.2). The GitHub repository will be named buan314-370-project-schroeder.
+- Project folder renamed to buan314-370-project-schroeder on 2026-12-02 (removed the trailing space). Git set up the same day: public repo https://github.com/trevorschroeder3605-max/buan314-370-project-schroeder, default branch "master". RStudio holds the GitHub token (gitcreds); it is never written in any file.
 - The course PDF is in course_materials/ and is kept out of Git.
 - Spot purchases are only about 10% of rows (505 of 5,128).
 - fuel_cost (and other numeric columns) load as text in R because some rows in the full sheet contain "." instead of a number (withheld costs). Convert with as.numeric() in the cleaning script; log it in Part 5. Confirmed in R on 2026-11-30: coal/regulated = 5,128 rows; C 4,573 · NC 50 · S 505.
