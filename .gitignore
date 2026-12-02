@@ -1,0 +1,43 @@
+# Quick trials (Prompt 7.4) and course handouts: never published
+scratch/
+course_materials/
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+
+# R session files
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+*.Rcheck/
+
+# LaTeX build leftovers
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.bbl
+*.blg
+
+# Anything holding passwords or keys
+.env
+.Renviron
+*.pem
+*.key
+*secret*
+*credentials*
+
+# Recordings (attach to a GitHub release instead; too large for Git)
+*.mp4
+*.mov
+*.m4a
+
+# Files over 50 MB cannot be expressed here: check sizes before every commit (see CLAUDE.md)
+.Rproj.user
+.httr-oauth
+.quarto

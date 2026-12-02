@@ -1,0 +1,106 @@
+# Progress checklist
+
+Ticked only when the checkpoint has actually passed.
+
+## Where to pick up next
+1. Create the GitHub repository and push the first commit (Prompt 3.2), following the steps given in chat on 2026-12-02.
+2. Finish the provenance record (Part 4): EIA release date, file address, download date and clicks.
+3. Start Part 5: audit the raw data (Prompt 5.1).
+4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
+
+## Milestones
+
+| Milestone | Parts | Due | Status |
+| --- | --- | --- | --- |
+| 1. Proposal | 1, 2 | | In progress |
+| 2. Data confirmed | 2, 3, 4 | | In progress |
+| 3. Data ready | 5 | | Not started |
+| 4. Draft findings | 6, 7, 8 | | Not started |
+| 5. Final submission | 9–13 | | Not started |
+
+## By part
+
+**Part 0. Tools and accounts**
+- [ ] R, RStudio, Git installed; packages checked (Prompt 0.1)
+- [ ] GitHub and Overleaf accounts made, emails confirmed
+
+**Part 1. Frame the problem**
+- [x] Brainstorm and candidate questions (Prompts 1.1–1.2)
+- [x] Draft three statements (Prompt 1.3)
+- [ ] Rewrite all three in my own words (planned for the end of the project)
+- [ ] Critique with Prompt 1.4 and fix
+
+**Part 2. Find data**
+- [x] Data downloaded myself (EIA-923 2024)
+- [x] Preliminary screen: size, variable mix, correlation (Python quick check)
+- [x] Inspect the file in R (Prompt 2.2), 2026-11-30
+- [x] Correlation screen rerun in R (Prompt 2.3), 2026-11-30: passes for both targets
+- [x] Scorecard final with no fails (Prompt 2.4): all 11 pass; Trevor decided GO on 2026-11-30
+
+**Part 3. Workspace and GitHub**
+- [x] Folder layout, CLAUDE.md, .gitignore, documentation files
+- [ ] Git repository + public GitHub repo, first push (Prompt 3.2)
+- [ ] Prompt log gains an entry without being asked
+
+**Part 4. Collect data and provenance**
+- [ ] Provenance record complete, nothing UNVERIFIED
+- [ ] Row and column counts match the publisher's
+
+**Part 5. Clean + codebook**
+- [ ] Audit (5.1) · Cleaning plan with my decisions (5.2) · Cleaning script (5.3) · Codebook (5.4) · Validation script passes (5.5)
+
+**Part 6. Explore**
+- [ ] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
+
+**Part 7. Visualize**
+- [ ] One style and palette (7.1) · Six figures (7.2–7.3) · Interaction trials (7.4) · HTML plan (7.5)
+
+**Part 8. Predict**
+- [ ] Plan predictors (8.1) · Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)
+
+**Part 9. Replication package**
+- [ ] Master script + README (9.1) · Package versions (9.2) · Fresh-copy test (9.3)
+
+**Part 10. Static report (Overleaf)**
+- [ ] Typeset (10.1) · Number audit clean (10.2) · Compiles in Overleaf, PDF in report/
+
+**Part 11. Interactive HTML report**
+- [ ] Data export (11.1) · Page (11.2) · Figures rebuilt (11.3) · Explorer (11.4) · Audit (11.5) · Live on GitHub Pages (11.6)
+
+**Part 12. Presentation**
+- [ ] Storyboard (12.1) · Cue words (12.2) · Hard questions (12.3) · Recorded 18–22 min, link works signed out
+
+**Part 13. Postmortem**
+- [ ] Evidence tally (13.1) · Task table + six answers in my words · Tested against the record (13.2)
+
+## Final submission checklist (22 items)
+
+**Framing and data**
+- [ ] Three statements in my own words, in the README and both reports
+- [ ] Scorecard with no fails in documentation/proposal.md
+- [ ] ~500+ rows, 3+ numeric and 2+ categorical variables
+- [ ] Provenance complete, nothing UNVERIFIED
+- [ ] Raw data untouched in data/raw
+- [ ] Codebook complete, nothing UNDOCUMENTED
+- [ ] Wrangling log adds up; validation passes
+
+**Analysis, figures and models**
+- [ ] Exploration plan: expect + found filled for every row
+- [ ] Correlation matrix as table + heat map
+- [ ] 6+ figures, 4+ chart forms, by scripts, in report and slides
+- [ ] HTML shows the same figures, 3+ interactive
+- [ ] One explorer (2+ controls → chart + summary)
+- [ ] Both models with equation, interpretation, fit, figures, scenarios
+
+**Reproducibility**
+- [ ] Public GitHub repo, commits spread over time
+- [ ] README: links, run steps, script table, AI-use statement
+- [ ] Fresh-copy test passed
+- [ ] Prompt log covers every part, including loops
+- [ ] Postmortem done and linked from README
+
+**The three deliverables**
+- [ ] Static report PDF from Overleaf in report/
+- [ ] Interactive report live on GitHub Pages, works offline
+- [ ] Presentation 18–22 min, ends with postmortem, link works signed out
+- [ ] Slides PDF in presentation/ with the prototyped figures

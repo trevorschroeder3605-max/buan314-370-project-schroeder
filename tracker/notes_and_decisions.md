@@ -1,0 +1,24 @@
+# Notes and decisions
+
+Decisions are Trevor's. The assistant logs them when they're made; suggestions it made but Trevor didn't adopt are not logged as decisions.
+
+## Decision log
+
+| Date | Decision | Why | Alternatives considered | Decided by |
+| --- | --- | --- | --- | --- |
+| 2026-11-16 | Topic must relate to procurement | Career goal is procurement | Any topic | Trevor |
+| 2026-11-18 | Use EIA-923 fuel receipts (coal, contract vs. spot) | Real buying decision; transaction-level public data | Federal single-bid contracts; Commodity Flow Survey; FDA drug shortages | Trevor |
+| 2026-11-23 | One year only: 2024 | Simpler; enough rows; 2024 is EIA's latest final year | Stack 2022–2024; use 2025 | Trevor |
+| 2026-12-02 | Lead question: "what drives the price" (coal quality, transport, purchase type); contract vs. spot becomes one tested lever | Purchase type alone correlates −0.02 with price; quality carries the models | Keep contract vs. spot as headline | Trevor (adopted the assistant's recommendation) |
+| 2026-12-02 | Rewrite the problem statements in my own words at the end of the project | Trevor's call | Rewrite now (Milestone 1) | Trevor |
+| 2026-11-30 | Part 2 viability: GO | All 11 scorecard criteria pass (R screen + EIA public-domain license) | Rescope; no-go | Trevor |
+| 2026-11-23 | Language: R | Course choice; pick one and never switch | Python | Trevor |
+
+## Working notes
+
+- The project folder name ends in a space ("Descriptive analytics project "). Open the project with the .Rproj file so paths are relative.
+- The assistant in claude.ai chat can read and write this folder but can't run R. R scripts run on the Mac (RStudio or Claude Code).
+- Git is not set up yet (Prompt 3.2). The GitHub repository will be named buan314-370-project-schroeder.
+- The course PDF is in course_materials/ and is kept out of Git.
+- Spot purchases are only about 10% of rows (505 of 5,128).
+- fuel_cost (and other numeric columns) load as text in R because some rows in the full sheet contain "." instead of a number (withheld costs). Convert with as.numeric() in the cleaning script; log it in Part 5. Confirmed in R on 2026-11-30: coal/regulated = 5,128 rows; C 4,573 · NC 50 · S 505.
