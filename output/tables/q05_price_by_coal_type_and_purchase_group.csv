@@ -1,0 +1,7 @@
+"Coal type","Purchase group","Deliveries","Median cost ($/MMBtu)","Mean cost ($/MMBtu)","Q1 ($/MMBtu)","Q3 ($/MMBtu)","IQR ($/MMBtu)","SD ($/MMBtu)","Small group"
+"Bituminous","Contract",2257,3.148,3.418,2.346,4.203,1.857,1.355,""
+"Bituminous","Spot",263,3.569,3.468,2.302,4.052,1.749,1.205,""
+"Lignite","Contract",93,2.069,2.586,1.726,3.07,1.344,1.224,""
+"Other coal","Contract",19,2.988,2.836,2.51,3.07,0.561,0.288,"FLAG: under 30 rows"
+"Subbituminous","Contract",2254,2.016,2.063,1.642,2.379,0.737,0.774,""
+"Subbituminous","Spot",241,1.579,1.782,1.452,1.837,0.385,0.633,""

@@ -1,0 +1,4 @@
+"Purchase group","Deliveries","Median cost ($/MMBtu)","Mean cost ($/MMBtu)","Q1 ($/MMBtu)","Q3 ($/MMBtu)","IQR ($/MMBtu)","SD ($/MMBtu)","Small group"
+"Contract",4623,2.365,2.738,1.868,3.275,1.406,1.291,""
+"Spot",504,2.195,2.662,1.585,3.784,2.2,1.288,""
+"Spot minus Contract (difference)",NA,-0.17,-0.076,NA,NA,0.794,-0.003,""

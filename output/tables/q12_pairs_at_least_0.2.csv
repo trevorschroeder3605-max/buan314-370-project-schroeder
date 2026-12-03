@@ -1,0 +1,18 @@
+"Variable 1","Variable 2","Correlation","Rows used"
+"Heat content (MMBtu/ton)","Moisture (%)",-0.96,5116
+"Moisture (%)","Sulfur (%)",-0.73,5116
+"Heat content (MMBtu/ton)","Sulfur (%)",0.71,5128
+"Delivered cost ($/MMBtu)","Above monthly median (1/0)",0.7,5127
+"Moisture (%)","Ash (%)",-0.62,5116
+"Delivered cost ($/MMBtu)","Moisture (%)",-0.56,5115
+"Above monthly median (1/0)","Moisture (%)",-0.53,5115
+"Delivered cost ($/MMBtu)","Heat content (MMBtu/ton)",0.52,5127
+"Ash (%)","Sulfur (%)",0.51,5128
+"Above monthly median (1/0)","Heat content (MMBtu/ton)",0.48,5127
+"Heat content (MMBtu/ton)","Ash (%)",0.43,5128
+"Delivered cost ($/MMBtu)","Ash (%)",0.41,5127
+"Above monthly median (1/0)","Ash (%)",0.39,5127
+"Heat content (MMBtu/ton)","Quantity (tons)",-0.29,5128
+"Above monthly median (1/0)","Sulfur (%)",0.27,5127
+"Moisture (%)","Quantity (tons)",0.26,5116
+"Delivered cost ($/MMBtu)","Sulfur (%)",0.22,5127

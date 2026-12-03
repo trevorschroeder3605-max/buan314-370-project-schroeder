@@ -1,0 +1,5 @@
+"Coal type","Deliveries","Median cost ($/MMBtu)","Mean cost ($/MMBtu)","Q1 ($/MMBtu)","Q3 ($/MMBtu)","IQR ($/MMBtu)","SD ($/MMBtu)","Small group"
+"Bituminous",2520,3.206,3.423,2.338,4.153,1.815,1.34,""
+"Other coal",19,2.988,2.836,2.51,3.07,0.561,0.288,"FLAG: under 30 rows"
+"Lignite",93,2.069,2.586,1.726,3.07,1.344,1.224,""
+"Subbituminous",2495,1.956,2.036,1.614,2.359,0.745,0.766,""

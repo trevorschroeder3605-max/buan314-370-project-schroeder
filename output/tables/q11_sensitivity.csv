@@ -1,0 +1,12 @@
+"Measure","All rows","One copy of each exact-copy pair","Without the 3 prices over $10","Both removed"
+"Rows",5128,5086,5125,5083
+"Median cost",2.352,2.346,2.352,2.346
+"Mean cost",2.731,2.728,2.724,2.721
+"Median, Bituminous",3.206,3.234,3.204,3.23
+"Median, Subbituminous",1.956,1.956,1.956,1.956
+"Median, Contract",2.365,2.359,2.364,2.358
+"Median, Spot",2.195,2.195,2.195,2.195
+"Mean, Contract",2.738,2.736,2.73,2.728
+"Mean, Spot",2.662,2.662,2.662,2.662
+"Correlation: cost vs heat",0.521,0.523,0.542,0.544
+"Correlation: cost vs moisture",-0.563,-0.565,-0.585,-0.587
