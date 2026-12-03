@@ -15,4 +15,5 @@
 "Heat content (MMBtu/ton)","Quantity (tons)",-0.29,5128
 "Above monthly median (1/0)","Sulfur (%)",0.27,5127
 "Moisture (%)","Quantity (tons)",0.26,5116
+"Delivered cost ($/MMBtu)","Cost over $10/MMBtu (1/0)",0.23,5127
 "Delivered cost ($/MMBtu)","Sulfur (%)",0.22,5127

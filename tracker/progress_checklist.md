@@ -55,7 +55,10 @@ Ticked only when the checkpoint has actually passed.
 
 **Part 6. Explore**
 - [x] Exploration plan drafted (6.1), 2026-12-02; Trevor's "What I expect" written for all 12
-- [x] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
+- [x] Tables for all 12 sub-questions (6.2), 2026-12-02
+- [ ] Challenge my interpretations (6.3): waits on Trevor's "What I found" sentences
+- [x] Correlation matrix of every numeric variable + heat map (6.4), 2026-12-02; Trevor ran it himself; 0 of 28 correlations changed by more than 0.05 since Prompt 2.3
+- [ ] Trevor writes "What I found" for Q1–Q12 in his own words (deferred 2026-12-02; Q1 gist given, start there)
 
 **Part 7. Visualize**
 - [ ] One style and palette (7.1) · Six figures (7.2–7.3) · Interaction trials (7.4) · HTML plan (7.5)

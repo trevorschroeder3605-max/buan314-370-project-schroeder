@@ -3,13 +3,13 @@
 # in documentation/eda_plan.md, and save it in output/tables under a name that
 # starts with the sub-question number (q01_..., q02_..., ...).
 #
-# NUMBERS ONLY: no charts and no interpretation. Every mean, median and percent
+# NUMBERS ONLY: no interpretation. The one chart is the Prompt 6.4 correlation heat map. Every mean, median and percent
 # comes with the count behind it; any group with fewer than 30 rows is flagged.
 # Column headings use the codebook labels.
 #
 # Reads:  data/processed/coal_receipts_2024.csv
-# Writes: output/tables/q01_... to q12_... (.csv)
-# Packages: base R only
+# Writes: output/tables/q01_... to q12_... (.csv); output/figures/q12_correlation_heatmap.png (Prompt 6.4)
+# Packages: base R; readxl for the Prompt 6.4 check against the raw file
 
 in_path <- "data/processed/coal_receipts_2024.csv"
 out_dir <- "output/tables"
@@ -159,19 +159,91 @@ metric <- function(s) {
 q11 <- data.frame(Measure = names(metric(scen[[1]])), sapply(scen, metric), check.names = FALSE, row.names = NULL)
 save_table(q11, "q11_sensitivity", "Q11. Key numbers with and without unusual rows (costs in $/MMBtu)")
 
-# ---- Q12: correlation matrix ----
+# ---- Q12 / Prompt 6.4: correlation matrix of every numeric variable ----
+# Every numeric column in the processed file, including both 0/1 variables used as
+# targets or levers (above_median, spot) and the two 0/1 flags (exact_copy, cost_over_10).
+# Left out: fuel_cost_cents (it is cost_per_mmbtu x 100, so its correlation with cost is
+# exactly 1 and every other value would repeat the cost row). ID columns are stored as text.
+lab12 <- c(lab, month = "Month (1-12)", exact_copy = "Exact copy of another row (1/0)",
+           cost_over_10 = "Cost over $10/MMBtu (1/0)")
 vars <- c("cost_per_mmbtu", "above_median", "heat_mmbtu_per_ton", "moisture_pct", "ash_pct", "sulfur_pct",
-          "quantity_tons", "months_to_expiration", "spot")
-m <- cor(d[vars], use = "pairwise.complete.obs")
+          "quantity_tons", "months_to_expiration", "month", "spot", "exact_copy", "cost_over_10")
+m <- suppressWarnings(cor(d[vars], use = "pairwise.complete.obs"))  # one pair has no variation: see note
 nmat <- crossprod(!is.na(as.matrix(d[vars])))
-dimnames(m) <- dimnames(nmat) <- list(unname(lab[vars]), unname(lab[vars]))
+dimnames(m) <- dimnames(nmat) <- list(unname(lab12[vars]), unname(lab12[vars]))
 q12 <- data.frame(Variable = rownames(m), round(m, 2), check.names = FALSE, row.names = NULL)
 save_table(q12, "q12_correlation_matrix", "Q12. Correlation matrix (pairwise rows; see q12_correlation_n.csv)")
 write.csv(data.frame(Variable = rownames(nmat), nmat, check.names = FALSE), file.path(out_dir, "q12_correlation_n.csv"), row.names = FALSE)
-pairs <- which(upper.tri(m) & abs(m) >= 0.2, arr.ind = TRUE)
+n_all  <- sum(complete.cases(d[vars]))
+n_pair <- range(nmat[upper.tri(nmat)])
+cat("\nRows used: each cell uses the rows where both variables are present (",
+    format(n_pair[1], big.mark = ","), " to ", format(n_pair[2], big.mark = ","), " rows; ",
+    format(n_all, big.mark = ","), " rows have all ", length(vars), " variables).\n", sep = "")
+na_pairs <- which(upper.tri(m) & is.na(m), arr.ind = TRUE)
+if (nrow(na_pairs) > 0) cat("Not computable (one variable has a single value in the shared rows):",
+                            paste(rownames(m)[na_pairs[, 1]], "x", colnames(m)[na_pairs[, 2]], collapse = "; "), "\n")
+
+pairs <- which(upper.tri(m) & !is.na(m) & abs(m) >= 0.2, arr.ind = TRUE)
 q12p <- data.frame(`Variable 1` = rownames(m)[pairs[, 1]], `Variable 2` = colnames(m)[pairs[, 2]],
                    Correlation = round(m[pairs], 2), `Rows used` = nmat[pairs], check.names = FALSE)
 q12p <- q12p[order(-abs(q12p$Correlation)), ]
 save_table(q12p, "q12_pairs_at_least_0.2", "Q12. Pairs with |correlation| >= 0.2, strongest first")
 
-message("\nDone: tables for all 12 sub-questions saved in ", out_dir, ". No charts, no interpretation.")
+# Heat map (base R). Color scale centered on zero: blue = negative, gray = 0, red = positive.
+fig_dir <- "output/figures"
+dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
+fig_path <- file.path(fig_dir, "q12_correlation_heatmap.png")
+k <- length(vars)
+pal <- colorRampPalette(c("#257de0", "#efefef", "#ec4647"))(201)          # -1 ... 0 ... +1
+png(fig_path, width = 2400, height = 2100, res = 220)
+par(mar = c(14, 14, 5, 2))
+img <- t(m[k:1, ])                                                        # first variable on top row
+image(1:k, 1:k, img, col = pal, zlim = c(-1, 1), axes = FALSE, xlab = "", ylab = "")
+na_cell <- which(is.na(img), arr.ind = TRUE)
+if (nrow(na_cell) > 0) rect(na_cell[, 1] - .5, na_cell[, 2] - .5, na_cell[, 1] + .5, na_cell[, 2] + .5,
+                            col = "#d9d9d9", border = NA)
+abline(h = 0:k + .5, v = 0:k + .5, col = "white", lwd = 2)
+txt <- ifelse(is.na(img), "n/a", formatC(round(img, 2) + 0, format = "f", digits = 2))
+txt <- sub("^-0\\.00$", "0.00", txt)                                   # no "-0.00"
+text(rep(1:k, k), rep(1:k, each = k), txt, cex = 0.75, col = "#1a1a1a")
+axis(1, at = 1:k, labels = colnames(m), las = 2, tick = FALSE, cex.axis = 0.8)
+axis(2, at = 1:k, labels = rev(rownames(m)), las = 1, tick = FALSE, cex.axis = 0.8)
+title(main = "Correlation matrix of every numeric variable, coal deliveries 2024", cex.main = 1.05, line = 2.6)
+mtext(paste0("Pearson correlation. Each cell uses rows where both variables are present (",
+             format(n_pair[1], big.mark = ","), "-", format(n_pair[2], big.mark = ","),
+             " of 5,128). Blue = negative, gray = 0, red = positive. n/a = not computable."),
+      side = 3, line = 0.8, cex = 0.7)
+dev.off()
+cat("Saved:", fig_path, "\n")
+
+# ---- Prompt 6.4 verify: compare with the Prompt 2.3 screen (raw file, before cleaning) ----
+# Rebuilds the Part 2 screen numbers in memory, exactly as scratch/part2_viability_screen.R did:
+# coal rows at regulated plants, cost = FUEL_COST / 100 (a cost of 0 kept), moisture 0 kept,
+# above_median from those costs. Nothing is saved except the comparison table.
+library(readxl)
+raw <- read_excel("data/raw/f923_2024/EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx",
+                  sheet = "Page 5 Fuel Receipts and Costs", skip = 4, guess_max = 40000)
+names(raw) <- gsub("^_|_$", "", gsub("[^a-z0-9]+", "_", tolower(names(raw))))
+raw <- raw[raw$fuel_group == "Coal" & raw$regulated == "REG", ]
+num <- function(x) suppressWarnings(as.numeric(x))
+s23 <- data.frame(cost_per_mmbtu = num(raw$fuel_cost) / 100, quantity_tons = num(raw$quantity),
+                  heat_mmbtu_per_ton = num(raw$average_heat_content), sulfur_pct = num(raw$average_sulfur_content),
+                  ash_pct = num(raw$average_ash_content), moisture_pct = num(raw$moisture_content),
+                  spot = as.integer(raw$purchase_type == "S"), month = raw$month)
+med <- ave(s23$cost_per_mmbtu, s23$month, FUN = function(x) median(x, na.rm = TRUE))
+s23$above_median <- as.integer(s23$cost_per_mmbtu > med)
+common <- c("cost_per_mmbtu", "above_median", "heat_mmbtu_per_ton", "moisture_pct", "ash_pct", "sulfur_pct",
+            "quantity_tons", "spot")
+m_before <- cor(s23[common], use = "pairwise.complete.obs")
+m_after  <- suppressWarnings(cor(d[common], use = "pairwise.complete.obs"))
+up <- which(upper.tri(m_after), arr.ind = TRUE)
+cmp <- data.frame(`Variable 1` = unname(lab12[common])[up[, 1]], `Variable 2` = unname(lab12[common])[up[, 2]],
+                  `Prompt 2.3 (raw)` = round(m_before[up], 3), `Prompt 6.4 (cleaned)` = round(m_after[up], 3),
+                  Change = round(m_after[up] - m_before[up], 3), check.names = FALSE)
+cmp <- cmp[order(-abs(cmp$Change)), ]
+cmp$`Changed by more than 0.05` <- ifelse(abs(cmp$Change) > 0.05, "YES", "no")
+save_table(cmp, "q12_change_since_prompt_2.3",
+           "Prompt 6.4 verify: correlations before cleaning (Prompt 2.3) vs after, largest change first")
+cat("Pairs that changed by more than 0.05:", sum(abs(cmp$Change) > 0.05), "of", nrow(cmp), "\n")
+
+message("\nDone: tables for all 12 sub-questions saved in ", out_dir, ". One chart (Q12 heat map) in output/figures. No interpretation.")
