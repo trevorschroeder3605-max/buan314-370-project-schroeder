@@ -3,9 +3,10 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Part 6, Prompt 6.1: exploration plan (10-12 sub-questions); Trevor fills "What I expect" before any analysis.
-2. Be ready to give the reason for each cleaning step without looking (Part 5 checkpoint): see documentation/cleaning_plan.md.
-3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
+1. Write "What I expect" for Q12 (correlation matrix) in documentation/eda_plan.md. One line. Prompt 6.2 can't run until it's in.
+2. Then Prompt 6.2: compute the tables for all 12 sub-questions.
+3. Optional: cut Q10 (place) to finish with 11 questions.
+4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
 
@@ -54,6 +55,7 @@ Ticked only when the checkpoint has actually passed.
 - [x] Validation script passes (5.5), 2026-12-02: 31 of 31 tests
 
 **Part 6. Explore**
+- [x] Exploration plan drafted (6.1), 2026-12-02; Trevor's "What I expect" written for Q1-Q11
 - [ ] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
 
 **Part 7. Visualize**
