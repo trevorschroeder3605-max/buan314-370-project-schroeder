@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Read documentation/data_audit.md (the Problems table first).
-2. Prompt 5.2: cleaning plan with options for each problem; Trevor fills in "My decision".
+1. Part 6, Prompt 6.1: exploration plan (10-12 sub-questions); Trevor fills "What I expect" before any analysis.
+2. Be ready to give the reason for each cleaning step without looking (Part 5 checkpoint): see documentation/cleaning_plan.md.
 3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
@@ -13,7 +13,7 @@ Ticked only when the checkpoint has actually passed.
 | --- | --- | --- | --- |
 | 1. Proposal | 1, 2 | | In progress |
 | 2. Data confirmed | 2, 3, 4 | | Done 2026-12-02 (once pushed) |
-| 3. Data ready | 5 | | In progress |
+| 3. Data ready | 5 | | Done 2026-12-02 |
 | 4. Draft findings | 6, 7, 8 | | Not started |
 | 5. Final submission | 9–13 | | Not started |
 
@@ -48,7 +48,10 @@ Ticked only when the checkpoint has actually passed.
 
 **Part 5. Clean + codebook**
 - [x] Audit (5.1), 2026-12-02: documentation/data_audit.md (17 checks)
-- [ ] Cleaning plan with my decisions (5.2) · Cleaning script (5.3) · Codebook (5.4) · Validation script passes (5.5)
+- [x] Cleaning plan with my decisions (5.2), 2026-12-02
+- [x] Cleaning script (5.3), 2026-12-02: 5,128 rows x 33 columns; 15 logged steps; accounting closes
+- [x] Codebook (5.4), 2026-12-02: 33 rows = 33 columns; nothing UNDOCUMENTED; read row by row
+- [x] Validation script passes (5.5), 2026-12-02: 31 of 31 tests
 
 **Part 6. Explore**
 - [ ] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)

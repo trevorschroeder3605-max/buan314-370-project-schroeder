@@ -46,6 +46,8 @@ Form EIA-923, Schedule 2 (Fuel Receipts and Costs), 2024 final data, published b
 | --- | --- | --- | --- | --- | --- |
 | 0 | 00_run_all.R | Runs every numbered script in order | scripts/ | everything | none |
 | 1 | 01_get_data.R | Downloads the EIA-923 2024 files only if missing, checks checksums, records rows/columns | data/raw/f923_2024/ (or EIA site) | documentation/data_provenance.md (AUTO block) | readxl |
+| 2 | 02_audit_raw.R | Profiles the raw sheet and lists problems (report only) | data/raw/... Page 5 | documentation/data_audit.md | readxl |
+| 3 | 03_clean.R | Applies the approved cleaning plan, checks every predicted count, logs each step | data/raw/... Page 5 | data/processed/coal_receipts_2024.csv, documentation/wrangling_log.md | readxl |
 
 ## AI-use statement
 

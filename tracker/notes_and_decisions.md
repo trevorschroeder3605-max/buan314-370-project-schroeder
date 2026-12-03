@@ -9,6 +9,7 @@ Decisions are Trevor's. The assistant logs them when they're made; suggestions i
 | 2026-11-16 | Topic must relate to procurement | Career goal is procurement | Any topic | Trevor |
 | 2026-11-18 | Use EIA-923 fuel receipts (coal, contract vs. spot) | Real buying decision; transaction-level public data | Federal single-bid contracts; Commodity Flow Survey; FDA drug shortages | Trevor |
 | 2026-11-23 | One year only: 2024 | Simpler; enough rows; 2024 is EIA's latest final year | Stack 2022–2024; use 2025 | Trevor |
+| 2026-12-02 | Cleaning plan (Prompt 5.2) decided by the course instructions: all recommendations except P3, where the row is kept and cost set to missing instead of dropped. Expected 5,128 rows | Each choice cites a course rule (see documentation/cleaning_plan.md) | Assistant's original recommendations (drop the cost-0 row) | Trevor (asked the assistant to decide by the instructions) |
 | 2026-12-02 | Lead question: "what drives the price" (coal quality, transport, purchase type); contract vs. spot becomes one tested lever | Purchase type alone correlates −0.02 with price; quality carries the models | Keep contract vs. spot as headline | Trevor (adopted the assistant's recommendation) |
 | 2026-12-02 | Rewrite the problem statements in my own words at the end of the project | Trevor's call | Rewrite now (Milestone 1) | Trevor |
 | 2026-11-30 | Part 2 viability: GO | All 11 scorecard criteria pass (R screen + EIA public-domain license) | Rescope; no-go | Trevor |
