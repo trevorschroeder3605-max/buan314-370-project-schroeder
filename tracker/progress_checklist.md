@@ -3,10 +3,9 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Push to GitHub (Git tab > Push) if the last push didn't go through.
-2. Prompt 6.2: compute the tables for all 12 sub-questions.
-3. Optional: reword Q10 expectation ("plants" vs. "mines").
-4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
+1. Prompt 6.2: compute the tables for all 12 sub-questions.
+2. Optional: reword Q10 expectation ("plants" vs. "mines").
+3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
 
