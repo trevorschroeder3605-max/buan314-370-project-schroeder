@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Commit and push the Part 4 work.
-2. Start Part 5: audit the raw data (Prompt 5.1).
+1. Read documentation/data_audit.md (the Problems table first).
+2. Prompt 5.2: cleaning plan with options for each problem; Trevor fills in "My decision".
 3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
@@ -13,7 +13,7 @@ Ticked only when the checkpoint has actually passed.
 | --- | --- | --- | --- |
 | 1. Proposal | 1, 2 | | In progress |
 | 2. Data confirmed | 2, 3, 4 | | Done 2026-12-02 (once pushed) |
-| 3. Data ready | 5 | | Not started |
+| 3. Data ready | 5 | | In progress |
 | 4. Draft findings | 6, 7, 8 | | Not started |
 | 5. Final submission | 9–13 | | Not started |
 
@@ -47,7 +47,8 @@ Ticked only when the checkpoint has actually passed.
 - [x] Download script with checksums: scripts/01_get_data.R passes
 
 **Part 5. Clean + codebook**
-- [ ] Audit (5.1) · Cleaning plan with my decisions (5.2) · Cleaning script (5.3) · Codebook (5.4) · Validation script passes (5.5)
+- [x] Audit (5.1), 2026-12-02: documentation/data_audit.md (17 checks)
+- [ ] Cleaning plan with my decisions (5.2) · Cleaning script (5.3) · Codebook (5.4) · Validation script passes (5.5)
 
 **Part 6. Explore**
 - [ ] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
