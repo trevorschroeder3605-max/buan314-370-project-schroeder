@@ -3,9 +3,9 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Write "What I expect" for Q12 (correlation matrix) in documentation/eda_plan.md. One line. Prompt 6.2 can't run until it's in.
-2. Then Prompt 6.2: compute the tables for all 12 sub-questions.
-3. Optional: cut Q10 (place) to finish with 11 questions.
+1. Push to GitHub (Git tab > Push) if the last push didn't go through.
+2. Prompt 6.2: compute the tables for all 12 sub-questions.
+3. Optional: reword Q10 expectation ("plants" vs. "mines").
 4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
@@ -55,8 +55,8 @@ Ticked only when the checkpoint has actually passed.
 - [x] Validation script passes (5.5), 2026-12-02: 31 of 31 tests
 
 **Part 6. Explore**
-- [x] Exploration plan drafted (6.1), 2026-12-02; Trevor's "What I expect" written for Q1-Q11
-- [ ] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
+- [x] Exploration plan drafted (6.1), 2026-12-02; Trevor's "What I expect" written for all 12
+- [x] Exploration plan with "what I expect" (6.1) · Tables (6.2) · Challenge interpretations (6.3) · Correlation matrix + heat map (6.4)
 
 **Part 7. Visualize**
 - [ ] One style and palette (7.1) · Six figures (7.2–7.3) · Interaction trials (7.4) · HTML plan (7.5)
