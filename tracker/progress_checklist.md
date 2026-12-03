@@ -3,17 +3,16 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Commit and push today's log updates (end-of-session routine, Prompt 3.3).
-2. Finish the provenance record (Part 4): EIA release date, file address, download date and clicks.
-3. Start Part 5: audit the raw data (Prompt 5.1).
-4. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
+1. Commit and push the Part 4 work.
+2. Start Part 5: audit the raw data (Prompt 5.1).
+3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
 
 ## Milestones
 
 | Milestone | Parts | Due | Status |
 | --- | --- | --- | --- |
 | 1. Proposal | 1, 2 | | In progress |
-| 2. Data confirmed | 2, 3, 4 | | In progress |
+| 2. Data confirmed | 2, 3, 4 | | Done 2026-12-02 (once pushed) |
 | 3. Data ready | 5 | | Not started |
 | 4. Draft findings | 6, 7, 8 | | Not started |
 | 5. Final submission | 9–13 | | Not started |
@@ -43,8 +42,9 @@ Ticked only when the checkpoint has actually passed.
 - [ ] Prompt log gains an entry without being asked
 
 **Part 4. Collect data and provenance**
-- [ ] Provenance record complete, nothing UNVERIFIED
-- [ ] Row and column counts match the publisher's
+- [x] Provenance record complete, nothing UNVERIFIED (2026-12-02)
+- [x] Row and column counts recorded; EIA publishes none, record explains (2026-12-02)
+- [x] Download script with checksums: scripts/01_get_data.R passes
 
 **Part 5. Clean + codebook**
 - [ ] Audit (5.1) · Cleaning plan with my decisions (5.2) · Cleaning script (5.3) · Codebook (5.4) · Validation script passes (5.5)

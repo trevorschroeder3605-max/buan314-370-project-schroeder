@@ -45,6 +45,7 @@ Form EIA-923, Schedule 2 (Fuel Receipts and Costs), 2024 final data, published b
 | Order | Script | What it does | Reads | Writes | Packages |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 00_run_all.R | Runs every numbered script in order | scripts/ | everything | none |
+| 1 | 01_get_data.R | Downloads the EIA-923 2024 files only if missing, checks checksums, records rows/columns | data/raw/f923_2024/ (or EIA site) | documentation/data_provenance.md (AUTO block) | readxl |
 
 ## AI-use statement
 

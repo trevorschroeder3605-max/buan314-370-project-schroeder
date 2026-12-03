@@ -2,9 +2,9 @@
 
 | # | Question | For | Status | Answer |
 | --- | --- | --- | --- | --- |
-| 1 | Was EIA-923 used as a class dataset? (Class datasets are off limits.) | Instructor / class materials | Open | |
+| 1 | Was EIA-923 used as a class dataset? (Class datasets are off limits.) | Instructor / class materials | Mostly answered 2026-12-02 | Not in BUAN 314 slides or class activities in Downloads/School/descriptive analytics (searched for EIA / 923 / fuel receipts). Ask the instructor only if unsure. |
 | 2 | Milestone due dates (posted on the course site) | Trevor | Open | |
-| 3 | Exact file address, download time, and EIA's license/citation sentence for the provenance record | Trevor | Partly answered | License + citation form found 2026-11-30 (public domain). Still need: file address, download time, release date. |
+| 3 | Exact file address, download time, and EIA's license/citation sentence for the provenance record | Trevor | Answered 2026-12-02 | All in data_provenance.md. |
 | 4 | Keep "new contract" (NC, 50 rows) with contract, or as its own group? | Trevor (Part 5) | Open | |
 | 5 | What to do with rows where cost = 0 | Trevor (Part 5, after audit) | Open | |
 | 6 | GitHub username | Trevor (Part 3.2) | Answered 2026-12-02 | trevorschroeder3605-max |
