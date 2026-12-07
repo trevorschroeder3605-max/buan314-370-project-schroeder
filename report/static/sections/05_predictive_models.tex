@@ -1,0 +1,44 @@
+\section{Predictive models}\label{sec:models}
+\trevor{The prediction moment (when a purchase is being arranged) and the two problems: the regression problem (delivered cost) and the classification problem (cost above that month's median).}
+
+\subsection{Model 1: delivered cost}
+\trevor{The target, the predictors and why they were chosen, and the direction you expected for each before fitting.}
+
+The fitted equation (Table~\ref{tab:costmodel}):
+\input{generated/eq_cost}
+\input{generated/tab_cost_model}
+\trevor{One sentence per slope: the change in cost, in dollars per MMBtu, that goes with a one-unit change in the predictor, holding the other predictors fixed. Explain any slope that came out the other way from what you expected. Then how well the model fits (Table~\ref{tab:fit}, Figures~\ref{fig:predactual} and~\ref{fig:errors}).}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/figm1_cost_predicted_vs_actual.pdf}
+\caption{Model 1: predicted against actual delivered cost. The dashed line marks a perfect prediction.}
+\label{fig:predactual}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/figm2_cost_errors_vs_predicted.pdf}
+\caption{Model 1: prediction errors (actual minus predicted) against predicted cost.}
+\label{fig:errors}
+\end{figure}
+
+\subsection{Model 2: cost above the monthly median}
+\trevor{The target (1 = above that month's median, 0 = otherwise), the predictors and why, and the direction you expected for each.}
+
+The fitted equation (Table~\ref{tab:lpm}):
+\input{generated/eq_lpm}
+\input{generated/tab_lpm}
+\trevor{One sentence per slope, in percentage points of probability (0.03 = three percentage points), holding the other predictors fixed. Then the classification table (Table~\ref{tab:confusion}), the share classified correctly next to the always-guess-the-majority share, and the share of predictions outside 0 to 1 (Table~\ref{tab:fit}, Figure~\ref{fig:lpm}).}
+
+\input{generated/tab_confusion}
+\input{generated/tab_model_fit}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/figm3_lpm_probability_by_actual.pdf}
+\caption{Model 2: predicted probability for the deliveries that were actually above the monthly median and for those that were not.}
+\label{fig:lpm}
+\end{figure}
+
+\subsection{Predictions for three cases}
+\input{generated/tab_scenarios}
+\trevor{Why these three cases matter to the decision-maker, and what Table~\ref{tab:scenarios} predicts for each.}

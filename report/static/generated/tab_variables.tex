@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Key variables in the processed data}
+\label{tab:variables}
+\begin{tabular}{p{0.2\linewidth}p{0.33\linewidth}p{0.13\linewidth}p{0.16\linewidth}p{0.08\linewidth}}
+\toprule
+Variable & Meaning & Units & Values or range & Missing \\
+\midrule
+\texttt{cost\_per\_mmbtu} & Delivered cost of the coal. NUMERIC TARGET & dollars per million Btu & 0.691 to 24.124 & 1 (0.0\%) \\
+\texttt{above\_median} & Cost above that month's median cost (1 = yes, 0 = no; equal to median = 0). YES/NO TARGET & none & 0, 1 & 1 (0.0\%) \\
+\texttt{coal\_type} & Coal type with small groups combined: Bituminous, Subbituminous, Lignite, Other coal (RC + WC) & none & Bituminous, Lignite, Other coal, Subbituminous & 0 (0.0\%) \\
+\texttt{heat\_mmbtu\_per\_ton} & Average heat content of the fuel & million Btu per ton & 10.01 to 28.78 & 0 (0.0\%) \\
+\texttt{moisture\_pct} & Moisture content by weight & percent & 0.96 to 38.4 & 12 (0.2\%) \\
+\texttt{ash\_pct} & Average ash content by weight & percent & 2.8 to 36.7 & 0 (0.0\%) \\
+\texttt{sulfur\_pct} & Average sulfur content by weight & percent & 0.13 to 5.63 & 0 (0.0\%) \\
+\texttt{transport\_primary} & Transport mode for the longest distance: RR rail, RV river, GL Great Lakes, TP tidewater piers, WT other water, TR truck, TC tramway/conveyor, SP slurry pipeline, PL pipeline & none & Not reported, RR, RV, TC, TP, TR, WT & 0 (0.0\%) \\
+\texttt{purchase\_group} & Contract (C + NC) or Spot (S) & none & Contract, Spot & 0 (0.0\%) \\
+\texttt{quantity\_tons} & Quantity of coal received & tons & 10 to 733998 & 0 (0.0\%) \\
+\texttt{months\_to\_expiration} & Months from the delivery month to the contract's expiration month; negative = contract date before delivery (80 rows, as reported) & months & -145 to 437 & 509 (9.9\%) \\
+\texttt{month} & Month the fuel was received & month (1-12) & 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 & 0 (0.0\%) \\
+\texttt{plant\_state} & State the plant is located in & postal code & 33 distinct values & 0 (0.0\%) \\
+\texttt{supplier} & Company that sold the fuel to the plant & none & 124 distinct values & 0 (0.0\%) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize All variables are in Appendix~\ref{app:codebook}. Source: U.S. EIA Form EIA-923, Schedule 2, 2024 final data.}
+\end{table}

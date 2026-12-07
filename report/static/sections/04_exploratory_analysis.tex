@@ -1,0 +1,73 @@
+\section{Exploratory analysis}\label{sec:eda}
+\trevor{One or two sentences on how this section is organized (by the twelve sub-questions).}
+
+\subsection{What delivered prices look like (Q1)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig01_cost_distribution.pdf}
+\caption{Delivered cost of coal per delivery, 2024, stacked by coal type. Rows: \RowsWithCost{} deliveries.}
+\label{fig:costdist}
+\end{figure}
+\trevor{What Figure~\ref{fig:costdist} shows, with numbers (your ``What I found'' for Q1).}
+
+\subsection{Price and coal quality (Q2)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig02_cost_vs_heat_by_coal_type.pdf}
+\caption{Delivered cost against heat content, one panel per coal type. Each panel heading gives that coal type's correlation and row count.}
+\label{fig:heat}
+\end{figure}
+\trevor{What Figure~\ref{fig:heat} shows, with numbers (Q2).}
+
+\subsection{Price by coal type (Q3)}
+\input{generated/tab_coal_type}
+\trevor{What Table~\ref{tab:coaltype} shows, with numbers (Q3).}
+
+\subsection{Contract and spot purchases (Q4 and Q5)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig05_contract_vs_spot_by_coal_type.pdf}
+\caption{Delivered cost of contract and spot purchases within bituminous and subbituminous coal. Boxes show the middle half of deliveries; the line inside is the median.}
+\label{fig:contractspot}
+\end{figure}
+\input{generated/tab_contract_spot}
+\trevor{What Figure~\ref{fig:contractspot} and Table~\ref{tab:contractspot} show, with numbers (Q4 and Q5).}
+
+\subsection{Price by transport mode (Q6 and Q7)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig06_median_cost_by_transport_mode.pdf}
+\caption{Median delivered cost by primary transport mode, within each coal type. Modes with fewer than 30 deliveries are listed in the figure's note.}
+\label{fig:transport}
+\end{figure}
+\input{generated/tab_coal_by_mode}
+\trevor{What Figure~\ref{fig:transport} and Table~\ref{tab:coalbymode} show, with numbers (Q6 and Q7).}
+
+\subsection{Suppliers (Q8)}
+\trevor{What the supplier table shows, with numbers (Q8). The full table is in the repository (output/tables/q08\_price\_by\_supplier.csv); say whether you want a short version here.}
+
+\subsection{Price across 2024 (Q9)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig09_monthly_median_cost_by_coal_type.pdf}
+\caption{Monthly median delivered cost for bituminous and subbituminous coal, 2024.}
+\label{fig:monthly}
+\end{figure}
+\trevor{What Figure~\ref{fig:monthly} shows, with numbers (Q9).}
+
+\subsection{Where plants pay the most and least (Q10)}
+\trevor{What the state table shows, with numbers (Q10). The full table is in the repository (output/tables/q10\_price\_by\_state.csv); say whether you want a short version here.}
+
+\subsection{Unusual and missing values (Q11)}
+\input{generated/tab_sensitivity}
+\trevor{What Table~\ref{tab:sensitivity} shows, with numbers (Q11).}
+
+\subsection{What moves with price: the correlation matrix (Q12)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig12_correlation_heatmap.pdf}
+\caption{Correlation matrix of every numeric variable in the processed data. Each cell uses the rows where both variables are present.}
+\label{fig:heatmap}
+\end{figure}
+\input{generated/tab_correlations}
+\trevor{What Figure~\ref{fig:heatmap} and Table~\ref{tab:correlations} show: the two or three variables most strongly related to each target, with numbers (Q12).}

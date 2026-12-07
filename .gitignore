@@ -13,7 +13,9 @@ Thumbs.db
 .Rproj.user/
 *.Rcheck/
 
-# LaTeX build leftovers
+# LaTeX build leftovers (the Overleaf upload zip is rebuilt by scripts/11_report_tables.R; a local test compile is not the report)
+report/*.zip
+report/static/main.pdf
 *.aux
 *.log
 *.out

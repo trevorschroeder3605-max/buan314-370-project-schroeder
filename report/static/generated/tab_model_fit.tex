@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{How well the two models fit}
+\label{tab:fit}
+\begin{tabular}{lrr}
+\toprule
+Measure & Model 1 (cost) & Model 2 (above median) \\
+\midrule
+Rows used & 5,127 & 5,127 \\
+R-squared & 0.372 & 0.320 \\
+Root mean squared error (\$ per MMBtu) & 1.02 &  \\
+Share classified correctly (cutoff 0.5) &  & 75.1\% \\
+Share correct by always guessing the more common category &  & 50.1\% \\
+Predicted probabilities below 0 &  & 14 (0.3\%) \\
+Predicted probabilities above 1 &  & 92 (1.8\%) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Both models are judged on the same rows they were fitted to.}
+\end{table}

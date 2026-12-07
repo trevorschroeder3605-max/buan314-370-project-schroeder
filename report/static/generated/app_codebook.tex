@@ -1,0 +1,50 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.15\linewidth}p{0.22\linewidth}p{0.07\linewidth}p{0.08\linewidth}p{0.12\linewidth}p{0.06\linewidth}p{0.09\linewidth}p{0.11\linewidth}}
+\caption{Codebook: every variable in the processed data}\label{tab:codebook}\\
+\toprule
+Name & Label & Type & Units & Values or range & Missing & From (raw) & Change \\
+\midrule
+\endfirsthead
+\toprule
+Name & Label & Type & Units & Values or range & Missing & From (raw) & Change \\
+\midrule
+\endhead
+\texttt{month} & Month the fuel was received & Whole number & month (1-12) & 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 & 0 (0.0\%) & MONTH & None \\
+\texttt{plant\_id} & EIA plant identification number & Text ID & none & 153 distinct values & 0 (0.0\%) & Plant Id & Stored as text (S3) \\
+\texttt{plant\_name} & Plant name & Text & none & 153 distinct values & 0 (0.0\%) & Plant Name & None \\
+\texttt{plant\_state} & State the plant is located in & Category & postal code & 33 distinct values & 0 (0.0\%) & Plant State & None \\
+\texttt{purchase\_type} & Purchase type: C = contract, NC = new contract, S = spot purchase & Category & none & C, NC, S & 0 (0.0\%) & Purchase Type & None \\
+\texttt{contract\_exp\_mmyy} & Date the contract expires, as reported (MMYY; 3 digits where the leading zero was dropped; "." = no date) & Text & MMYY & 50 distinct values & 509 (9.9\%) & Contract Expiration Date & None: kept as reported (the cleaned date is contract\_expiration) \\
+\texttt{energy\_source} & Fuel code: BIT bituminous, SUB subbituminous, LIG lignite, RC refined coal, WC waste/other coal & Category & none & BIT, LIG, RC, SUB, WC & 0 (0.0\%) & ENERGY\_SOURCE & None \\
+\texttt{mine\_type} & Type of coal mine: P preparation plant, S surface, U underground, U/S or S/U both & Category & none & Not reported, P, S, U & 0 (0.0\%) & Coalmine Type & Missing labeled "Not reported" (P10) \\
+\texttt{mine\_state} & State (or country code) where the coal was mined & Category & postal or country code & 19 distinct values & 0 (0.0\%) & Coalmine State & Missing labeled "Not reported" (P10) \\
+\texttt{mine\_county} & County where the coal was mined (FIPS code) & Text ID & FIPS code & 59 distinct values & 23 (0.4\%) & Coalmine County & Stored as text (S3) \\
+\texttt{mine\_msha\_id} & Mine Safety and Health Administration mine ID; NA = not available (foreign mines, docks, multiple mines) & Text ID & none & 134 distinct values & 55 (1.1\%) & Coalmine Msha Id & Stored as text (S3) \\
+\texttt{mine\_name} & Name of the mine & Text & none & 142 distinct values & 23 (0.4\%) & Coalmine Name & None \\
+\texttt{supplier} & Company that sold the fuel to the plant & Category & none & 124 distinct values & 0 (0.0\%) & SUPPLIER & Spaces trimmed/collapsed, ", " standardized: 676 values, 125 -> 124 names (P11) \\
+\texttt{quantity\_tons} & Quantity of coal received & Decimal & tons & 10 to 733998 & 0 (0.0\%) & QUANTITY & None \\
+\texttt{heat\_mmbtu\_per\_ton} & Average heat content of the fuel & Decimal & million Btu per ton & 10.01 to 28.78 & 0 (0.0\%) & Average Heat Content & Renamed (S2) \\
+\texttt{sulfur\_pct} & Average sulfur content by weight & Decimal & percent & 0.13 to 5.63 & 0 (0.0\%) & Average Sulfur Content & Renamed (S2) \\
+\texttt{ash\_pct} & Average ash content by weight & Decimal & percent & 2.8 to 36.7 & 0 (0.0\%) & Average Ash Content & Renamed (S2) \\
+\texttt{fuel\_cost\_cents} & All costs to buy and deliver the fuel to the plant & Decimal & cents per million Btu & 69.1 to 2412.4 & 1 (0.0\%) & FUEL\_COST & Text to number (S3); 1 value of 0 set to missing (P3) \\
+\texttt{operator\_name} & Utility or company that operates the plant & Text & none & 93 distinct values & 0 (0.0\%) & Operator Name & None \\
+\texttt{operator\_id} & EIA utility identification number & Text ID & none & 93 distinct values & 0 (0.0\%) & Operator Id & Stored as text (S3) \\
+\texttt{reporting\_frequency} & Plant's reporting frequency: M monthly, A annual & Category & none & A, M & 0 (0.0\%) & Reporting Frequency & None \\
+\texttt{transport\_primary} & Transport mode for the longest distance: RR rail, RV river, GL Great Lakes, TP tidewater piers, WT other water, TR truck, TC tramway/conveyor, SP slurry pipeline, PL pipeline & Category & none & Not reported, RR, RV, TC, TP, TR, WT & 0 (0.0\%) & Primary Transportation Mode & Missing labeled "Not reported" (P9) \\
+\texttt{transport\_secondary} & Transport mode for the second-longest distance (same codes); blank if none & Category & none & GL, RR, RV, TC, TR & 4,904 (95.6\%) & Secondary Transportation Mode & None \\
+\texttt{moisture\_pct} & Moisture content by weight & Decimal & percent & 0.96 to 38.4 & 12 (0.2\%) & Moisture Content & Text to number (S3); 12 values of 0 set to missing (P5) \\
+\texttt{exact\_copy} & Row matches another row in all 32 raw columns (1 = yes, 0 = no) & 0/1 & none & 0, 1 & 0 (0.0\%) & all raw columns & Created (P1) \\
+\texttt{cost\_over\_10} & Cost above \$10 per million Btu (1 = yes, 0 = no) & 0/1 & none & 0, 1 & 0 (0.0\%) & FUEL\_COST & Created (P4) \\
+\texttt{contract\_expiration} & Contract expiration as a date (first day of the expiration month) & Date & date & 2012-03-01 to 2060-06-01 & 509 (9.9\%) & Contract Expiration Date & 3-digit MMYY padded to 4, then MMYY -> date (P7) \\
+\texttt{months\_to\_expiration} & Months from the delivery month to the contract's expiration month; negative = contract date before delivery (80 rows, as reported) & Whole number & months & -145 to 437 & 509 (9.9\%) & Contract Expiration Date, MONTH & Created (P7) \\
+\texttt{purchase\_group} & Contract (C + NC) or Spot (S) & Category & none & Contract, Spot & 0 (0.0\%) & Purchase Type & Created (P8) \\
+\texttt{coal\_type} & Coal type with small groups combined: Bituminous, Subbituminous, Lignite, Other coal (RC + WC) & Category & none & Bituminous, Lignite, Other coal, Subbituminous & 0 (0.0\%) & ENERGY\_SOURCE & Created (P13) \\
+\texttt{cost\_per\_mmbtu} & Delivered cost of the coal. NUMERIC TARGET & Decimal & dollars per million Btu & 0.691 to 24.124 & 1 (0.0\%) & FUEL\_COST & fuel\_cost\_cents / 100 (N1) \\
+\texttt{above\_median} & Cost above that month's median cost (1 = yes, 0 = no; equal to median = 0). YES/NO TARGET & 0/1 & none & 0, 1 & 1 (0.0\%) & FUEL\_COST, MONTH & Created after all row steps (N2) \\
+\texttt{spot} & Spot purchase (1 = yes, 0 = contract or new contract) & 0/1 & none & 0, 1 & 0 (0.0\%) & Purchase Type & Created (N3) \\
+\bottomrule
+\multicolumn{8}{p{0.95\linewidth}}{\footnotesize Written by the project's codebook script; definitions from the EIA data dictionary (Page 7 File Layout).}\\
+\end{longtable}
+\endgroup

@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Model 1: regression of delivered cost (\$ per MMBtu)}
+\label{tab:costmodel}
+\begin{tabular}{lrrrl}
+\toprule
+Term & Estimate & Std. error & Rows in category & Note \\
+\midrule
+Intercept & -1.7238 & 0.0949 &  &  \\
+Heat content (MMBtu/ton) & 0.1943 & 0.0051 &  &  \\
+Ash (\%) & 0.0803 & 0.0052 &  &  \\
+Transport: River barge (vs Rail) & -0.6441 & 0.0416 & 1,070 &  \\
+Transport: Truck (vs Rail) & 0.3076 & 0.0650 & 350 &  \\
+Transport: Conveyor (vs Rail) & -0.5944 & 0.0972 & 118 &  \\
+Transport: Tidewater pier (vs Rail) & 0.9976 & 0.3449 & 9 & under 30 rows \\
+Transport: Other water (vs Rail) & 6.9378 & 0.7255 & 2 & under 30 rows \\
+Transport: Not reported (vs Rail) & 1.2819 & 0.3115 & 11 & under 30 rows \\
+Purchase group: Spot (vs Contract) & -0.2184 & 0.0487 & 504 &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Ordinary least squares on all rows with values (5,127). Each estimate is in dollars per MMBtu. Reference categories: transport mode = Rail; purchase group = Contract.}
+\end{table}

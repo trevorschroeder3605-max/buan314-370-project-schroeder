@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correlation of each numeric variable with the two targets}
+\label{tab:correlations}
+\begin{tabular}{lrrr}
+\toprule
+Variable & With cost & With above-median & Rows (with cost) \\
+\midrule
+Heat content (MMBtu/ton) & 0.52 & 0.48 & 5,127 \\
+Moisture (\%) & -0.56 & -0.53 & 5,115 \\
+Ash (\%) & 0.41 & 0.39 & 5,127 \\
+Sulfur (\%) & 0.22 & 0.27 & 5,127 \\
+Quantity (tons) & -0.17 & -0.13 & 5,127 \\
+Months to contract expiration & -0.07 & -0.05 & 4,619 \\
+Month & -0.05 & 0.00 & 5,127 \\
+Spot purchase (1/0) & -0.02 & -0.05 & 5,127 \\
+Exact copy of another row (1/0) & 0.03 & 0.13 & 5,127 \\
+Cost over \$10/MMBtu (1/0) & 0.23 & 0.02 & 5,127 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Pearson correlations; each uses the rows where both variables are present. Full matrix in Figure~\ref{fig:heatmap}. Source: U.S. EIA Form EIA-923, Schedule 2, 2024 final data.}
+\end{table}

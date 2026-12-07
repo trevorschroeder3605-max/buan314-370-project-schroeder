@@ -1,0 +1,32 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{rp{0.42\linewidth}p{0.3\linewidth}rr}
+\caption{Wrangling log: every step that changed rows or columns}\label{tab:wrangling}\\
+\toprule
+Step & What changed & Why & Rows before & Rows after \\
+\midrule
+\endfirsthead
+\toprule
+Step & What changed & Why & Rows before & Rows after \\
+\midrule
+\endhead
+1 & S1: Kept coal rows at regulated utility plants (fuel\_group = Coal, regulated = REG) & Matches the decision-maker; non-regulated coal rows have no cost & 36,356 & 5,128 \\
+2 & P1: Added flag exact\_copy = 1 for 84 rows that match another row in all 32 columns (no rows removed) & No evidence they are errors; Part 6 checks whether they move results & 5,128 & 5,128 \\
+3 & S4, P6: Dropped 8 columns: year, fuel\_group, regulated, natural\_gas\_supply\_contract\_type, natural\_gas\_delivery\_contract\_type, balancing\_authority\_code, average\_mercury\_content, chlorine\_content & Constant, empty or undocumented after S1 (S4); mercury and chlorine mostly not measured and not in the question (P6) & 5,128 & 5,128 \\
+4 & S2: Renamed 14 columns to clear names (e.g. average\_heat\_content -> heat\_mmbtu\_per\_ton, fuel\_cost -> fuel\_cost\_cents) & Readable names; the codebook keeps each raw name & 5,128 & 5,128 \\
+5 & S3: Converted fuel\_cost\_cents and moisture\_pct from text to numbers; stored plant\_id, operator\_id, mine\_msha\_id, mine\_county and contract\_exp\_mmyy as text & Numbers stored as text can't be averaged; IDs are labels, not quantities & 5,128 & 5,128 \\
+6 & P3: Set fuel cost to missing in 1 row where it was 0 (row kept) & A delivered fuel with no cost is implausible; course rule: keep the row, mark the value missing & 5,128 & 5,128 \\
+7 & P4: Added flag cost\_over\_10 = 1 for 3 rows above \$10 per MMBtu (values kept) & May be real; Part 6 checks whether they move results & 5,128 & 5,128 \\
+8 & P5: Set moisture to missing in 12 rows where it was 0 (rows kept) & Coal always holds some moisture; a false 0 would distort the strongest driver & 5,128 & 5,128 \\
+9 & P7: Padded 574 three-digit MMYY dates, built contract\_expiration (date) and months\_to\_expiration; 509 rows have no date (spot purchases and 4 undated contracts) and 80 rows show a negative value (contract date before the delivery month), left as reported & Months left on the contract is known when buying, so it is a fair driver & 5,128 & 5,128 \\
+10 & P8: Added purchase\_group: Contract (C + NC, 4,623 rows) or Spot (S, 505 rows); purchase\_type kept & New contract is a contract; 50 rows is too few for its own group & 5,128 & 5,128 \\
+11 & P9: Labeled 11 missing primary transport modes "Not reported" (rows kept) & Keeps the rows and shows the gap in charts & 5,128 & 5,128 \\
+12 & P10: Labeled 24 missing mine types and 18 missing mine states "Not reported" (rows kept) & Same reason as P9 & 5,128 & 5,128 \\
+13 & P11: Trimmed and collapsed spaces and standardized ", " in supplier names: 676 values changed, 125 -> 124 names & One supplier spelled two ways would count as two & 5,128 & 5,128 \\
+14 & P13: Added coal\_type: Bituminous, Subbituminous, Lignite, Other coal (refined + waste coal, 19 rows); energy\_source kept & Groups under 30 rows give unreliable averages & 5,128 & 5,128 \\
+15 & N1-N3: Added cost\_per\_mmbtu (dollars), above\_median (1 = above that month's median, 2,558 rows; 0 = 2,569; missing = 1) and spot (1 = spot purchase) & Numeric target, yes/no target, and purchase type as 0/1 for the correlation matrix & 5,128 & 5,128 \\
+\bottomrule
+\multicolumn{5}{p{0.95\linewidth}}{\footnotesize Row accounting: raw 36,356 rows, minus 31,228 removed at step 1 (S1), equals 5,128 processed rows. No other step removed rows.}\\
+\end{longtable}
+\endgroup

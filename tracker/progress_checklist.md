@@ -3,10 +3,9 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Part 10: LaTeX report skeleton (tables and figures placed; Trevor's text later).
-2. Part 11: HTML report.
-4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
-5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
+1. Part 11: HTML report.
+2. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
+3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
 ## Milestones
 
@@ -82,7 +81,9 @@ Ticked only when the checkpoint has actually passed.
 - [x] Fresh-copy test (9.3), 2026-12-07 on the Mac: 49 outputs removed and rebuilt, 55 of 55 files match (documentation/fresh_copy_test.md). Still to do: have a classmate follow the README
 
 **Part 10. Static report (Overleaf)**
-- [ ] Typeset (10.1) · Number audit clean (10.2) · Compiles in Overleaf, PDF in report/
+- [x] LaTeX skeleton (10.1), 2026-12-07: report/static (main.tex, sections with boxes for Trevor's text; all 9 figures and 14 tables numbered, captioned and referred to); scripts/11_report_tables.R builds every table, equation and number command from output files; compiles with no errors (21 pages incl. appendices)
+- [x] Overleaf zip (10.3), 2026-12-07: report/overleaf_upload.zip (38 files, about 880 KB; not in Git; rebuilt by script 11)
+- [ ] Trevor's text in the boxes, then number audit (10.2), compile in Overleaf (10.4), PDF in report/
 
 **Part 11. Interactive HTML report**
 - [ ] Data export (11.1) · Page (11.2) · Figures rebuilt (11.3) · Explorer (11.4) · Audit (11.5) · Live on GitHub Pages (11.6)

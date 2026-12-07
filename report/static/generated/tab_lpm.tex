@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Model 2: linear probability model of cost above the monthly median}
+\label{tab:lpm}
+\begin{tabular}{lrrrl}
+\toprule
+Term & Estimate & Std. error & Rows in category & Note \\
+\midrule
+Intercept & -1.1030 & 0.0382 &  &  \\
+Heat content (MMBtu/ton) & 0.0690 & 0.0021 &  &  \\
+Ash (\%) & 0.0314 & 0.0021 &  &  \\
+Transport: River barge (vs Rail) & -0.2238 & 0.0168 & 1,070 &  \\
+Transport: Truck (vs Rail) & 0.1225 & 0.0262 & 350 &  \\
+Transport: Conveyor (vs Rail) & -0.1391 & 0.0391 & 118 &  \\
+Transport: Tidewater pier (vs Rail) & 0.4564 & 0.1389 & 9 & under 30 rows \\
+Transport: Other water (vs Rail) & 0.1580 & 0.2923 & 2 & under 30 rows \\
+Transport: Not reported (vs Rail) & 0.8277 & 0.1255 & 11 & under 30 rows \\
+Purchase group: Spot (vs Contract) & -0.1378 & 0.0196 & 504 &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Ordinary least squares on all rows with values (5,127). Each estimate is in probability units (0.03 = 3 percentage points). Reference categories: transport mode = Rail; purchase group = Contract.}
+\end{table}
