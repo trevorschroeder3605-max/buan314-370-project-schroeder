@@ -1,0 +1,4 @@
+"package","version","used_by"
+"readxl","1.6.0","01, 02, 03, 06 (reading the raw Excel file)"
+"ggplot2","4.0.3","07, 08, 10 (figures)"
+"jsonlite","2.0.0","07 (writes output/style/colors.json; optional, a fallback writes the same file)"

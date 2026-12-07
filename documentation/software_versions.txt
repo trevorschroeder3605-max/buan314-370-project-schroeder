@@ -1,0 +1,15 @@
+Software versions used to produce every output in this repository
+Recorded by scripts/00_run_all.R on 2026-12-07 10:00 PST
+
+R: R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+Operating system: macOS Tahoe 26.7.3
+
+Packages loaded by the scripts (name, version):
+  readxl 1.6.0   used by 01, 02, 03, 06 (reading the raw Excel file)
+  ggplot2 4.0.3   used by 07, 08, 10 (figures)
+  jsonlite 2.0.0   used by 07 (writes output/style/colors.json; optional, a fallback writes the same file)
+
+To restore: install R (the version above or close to it), open the project in RStudio and run
+source("scripts/install_packages.R"). It installs any package that is missing or at a different
+version, using the exact versions in documentation/package_versions.csv.

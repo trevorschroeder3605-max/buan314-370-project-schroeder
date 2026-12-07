@@ -2,13 +2,13 @@
 
 *Written by scripts/05_validate.R. Checks only; nothing was changed. Do not edit by hand.*
 
-- Run: 2026-12-02 16:36 PST
+- Run: 2026-12-07 10:00 PST
 - Result: 31 passed, 0 failed
 
 | # | Test | Result | Detail |
 | --- | --- | --- | --- |
 | 1 | Row count is 5,128 | PASS | rows: 5128 |
-| 2 | No repeated rows other than the 84 flagged exact copies | PASS | repeated rows: 84 | flagged: 84 |
+| 2 | No repeated rows other than the 84 flagged exact copies | PASS | repeated rows: 84 / flagged: 84 |
 | 3 | month within 1 to 12 | PASS | observed 1 to 12 |
 | 4 | quantity_tons within 1 to 1e+07 | PASS | observed 10 to 733998 |
 | 5 | heat_mmbtu_per_ton within 5 to 35 | PASS | observed 10.01 to 28.78 |
@@ -31,10 +31,10 @@
 | 22 | exact_copy takes only its documented values | PASS | ok |
 | 23 | cost_over_10 takes only its documented values | PASS | ok |
 | 24 | cost_per_mmbtu equals fuel_cost_cents / 100 | PASS | N1 |
-| 25 | above_median is missing only where cost is missing | PASS | missing above_median: 1 | missing cost: 1 |
+| 25 | above_median is missing only where cost is missing | PASS | missing above_median: 1 / missing cost: 1 |
 | 26 | above_median = 1 exactly when cost is above its month's median | PASS | N2 |
 | 27 | spot = 1 exactly for purchase type S | PASS | N3 |
 | 28 | No missing values in either target except the 1 row whose cost was 0 (P3) | PASS | missing: 1 |
-| 29 | Codebook has exactly one row per processed column | PASS | codebook rows: 33 | columns: 33 |
+| 29 | Codebook has exactly one row per processed column | PASS | codebook rows: 33 / columns: 33 |
 | 30 | Wrangling log: each step starts where the last ended, and ends at the processed row count | PASS | 15 steps, 36356 -> 5128 |
 | 31 | Raw workbook unchanged (checksum matches the provenance record) | PASS | 6ea34338512d56e09a30345101d27d6a |

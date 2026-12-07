@@ -29,7 +29,7 @@ All fields are filled in. Nothing is marked UNVERIFIED (resolved 2026-12-02).
 <!-- AUTO:START -->
 *Written by scripts/01_get_data.R. Do not edit by hand.*
 
-- Last run: 2026-12-02 16:01 PST
+- Last run: 2026-12-07 10:00 PST
 - Landing page: https://www.eia.gov/electricity/data/eia923/
 - File address: https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2024.zip
 - Downloaded on this run: no (files already present with matching checksums)

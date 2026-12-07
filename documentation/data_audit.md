@@ -2,7 +2,7 @@
 
 *Written by scripts/02_audit_raw.R. Report only: nothing was fixed, dropped or saved. Do not edit by hand.*
 
-- Run: 2026-12-02 16:09 PST
+- Run: 2026-12-07 10:00 PST
 - File: data/raw/f923_2024/EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx, sheet "Page 5 Fuel Receipts and Costs"
 - Rows: 36,356   Columns: 32
 - Planned scope (coal at regulated plants), used only to count problems below: 5,128 rows
