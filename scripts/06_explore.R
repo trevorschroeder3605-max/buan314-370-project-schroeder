@@ -7,7 +7,7 @@
 # comes with the count behind it; any group with fewer than 30 rows is flagged.
 # Column headings use the codebook labels.
 #
-# Reads:  data/processed/coal_receipts_2024.csv
+# Reads:  data/processed/coal_receipts_2024.csv; data/raw/f923_2024/ (Prompt 6.4 check only)
 # Writes: output/tables/q01_... to q12_... (.csv); output/figures/q12_correlation_heatmap.png (Prompt 6.4)
 # Packages: base R; readxl for the Prompt 6.4 check against the raw file
 

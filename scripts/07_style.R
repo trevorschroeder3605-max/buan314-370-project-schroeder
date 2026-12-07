@@ -11,6 +11,7 @@
 #   save_fig()        saves a figure as PNG and PDF, 6.5 inches wide
 #   fig_caption()     the standard caption: source + rows shown
 #
+# Reads:  nothing (defines the style; no data)
 # Writes: output/style/colors.json      (same colors for the HTML report)
 #         output/figures/fig00_palette_check.png / .pdf   (every category in its color)
 #
