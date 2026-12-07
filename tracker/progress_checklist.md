@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Trevor: answer the 3 choices at the bottom of documentation/interactive_plan.md (fig05 vs fig09, fig02 sample, explorer controls).
-2. Part 8: plan the two models (Prompt 8.1).
+1. Trevor: choose predictors for each model and write one sentence per predictor on the expected direction (documentation/model_plan.md), before fitting.
+2. Then Prompts 8.2-8.4.
 4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
 5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
@@ -70,7 +70,8 @@ Ticked only when the checkpoint has actually passed.
 - [x] HTML plan drafted (7.5), 2026-12-07: documentation/interactive_plan.md; 3 open choices for Trevor at the bottom
 
 **Part 8. Predict**
-- [ ] Plan predictors (8.1) · Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)
+- [ ] Plan predictors (8.1): evidence + documentation/model_plan.md drafted 2026-12-07; waits on Trevor choosing predictors and writing expected directions
+- [ ] Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)
 
 **Part 9. Replication package**
 - [ ] Master script + README (9.1) · Package versions (9.2) · Fresh-copy test (9.3)

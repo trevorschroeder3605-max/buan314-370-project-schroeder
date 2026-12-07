@@ -1,0 +1,6 @@
+"Variable","Reason"
+"fuel_cost_cents","Another version of the target: cost in cents (cost x 100)"
+"above_median (in the cost model)","Another version of the target: built from cost"
+"cost_per_mmbtu (in the yes/no model)","Another version of the target: above_median is built from it"
+"cost_over_10","Built from cost (cost above $10): another version of the target"
+"exact_copy","A data-quality flag, not something a buyer knows or chooses"

@@ -1,0 +1,7 @@
+"Candidate","Variable","Type","Correlation with cost","Rows (cost)","Correlation with above-median","Rows (above-median)","Missing rows","Known when arranging the purchase?"
+"Heat content (MMBtu/ton)","heat_mmbtu_per_ton","numeric",0.52,5127,0.48,5127,0,"Approximately: set by the contract spec or the mine's typical coal; the reported value is measured at delivery"
+"Moisture (%)","moisture_pct","numeric",-0.56,5115,-0.53,5115,12,"Approximately: same as heat content"
+"Ash (%)","ash_pct","numeric",0.41,5127,0.39,5127,0,"Approximately: same as heat content"
+"Sulfur (%)","sulfur_pct","numeric",0.22,5127,0.27,5127,0,"Approximately: same as heat content"
+"Quantity (tons)","quantity_tons","numeric",-0.17,5127,-0.13,5127,0,"Yes: the planned shipment size"
+"Months to contract expiration","months_to_expiration","numeric",-0.07,4619,-0.05,4619,509,"Yes, for contracts; missing for every spot purchase"
