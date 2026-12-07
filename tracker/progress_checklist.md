@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Trevor: run scripts/00_run_all.R on the Mac, push, then run scripts/fresh_copy_test.R and push the result.
-2. Then Part 10 (LaTeX report skeleton) and Part 11 (HTML report).
+1. Part 10: LaTeX report skeleton (tables and figures placed; Trevor's text later).
+2. Part 11: HTML report.
 4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
 5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
@@ -77,9 +77,9 @@ Ticked only when the checkpoint has actually passed.
 - [ ] Check my reading (8.5): waits on Trevor's interpretation sentences
 
 **Part 9. Replication package**
-- [ ] Master script + README (9.1): written 2026-12-07 (tested on a copy: 10 scripts, about 18 seconds, 58 files); waits on Trevor's run on the Mac
-- [ ] Package versions (9.2): recorded by the master script on Trevor's run (documentation/software_versions.txt, package_versions.csv); restore with scripts/install_packages.R
-- [ ] Fresh-copy test (9.3): scripts/fresh_copy_test.R (tested on a copy: 55 of 55 files match); Trevor runs it on the Mac after pushing
+- [x] Master script + README (9.1), 2026-12-07: run on the Mac
+- [x] Package versions (9.2), 2026-12-07: R 4.6.1, readxl 1.6.0, ggplot2 4.0.3, jsonlite 2.0.0 (documentation/software_versions.txt); restore with scripts/install_packages.R
+- [x] Fresh-copy test (9.3), 2026-12-07 on the Mac: 49 outputs removed and rebuilt, 55 of 55 files match (documentation/fresh_copy_test.md). Still to do: have a classmate follow the README
 
 **Part 10. Static report (Overleaf)**
 - [ ] Typeset (10.1) · Number audit clean (10.2) · Compiles in Overleaf, PDF in report/
