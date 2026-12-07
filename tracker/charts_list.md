@@ -11,8 +11,8 @@ Every figure in the project, from idea to report, slides and HTML. Updated by th
 | Figures showing 3+ variables (color, shape, size or panels) | 2 | 4 (fig02, fig05, fig06, fig09) |
 | Correlation heat map (counts as one of the six) | 1 | 1 (fig12; Prompt 6.4 version q12_correlation_heatmap.png) |
 | Figures rebuilt in the HTML page | all report figures | 0 |
-| Interactive HTML figures (each with a reason) | 3 | 0 |
-| Explorer (2 controls → chart + summary) | 1 | 0 |
+| Interactive HTML figures (each with a reason) | 3 | 3 planned (fig02, fig05, fig12; documentation/interactive_plan.md) |
+| Explorer (2 controls → chart + summary) | 1 | 1 planned (coal type + purchase group) |
 | Model figures (Part 8): predicted vs. actual; errors vs. predicted; predicted probability by actual yes/no | 3 | 0 |
 
 ## Figures

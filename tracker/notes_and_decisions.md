@@ -16,6 +16,7 @@ Decisions are Trevor's. The assistant logs them when they're made; suggestions i
 | 2026-11-23 | Language: R | Course choice; pick one and never switch | Python | Trevor |
 | 2026-12-07 | Approved installing the plotly package for the Prompt 7.4 trials | Fastest way to try interactions in R | Skip the trials and go straight to the HTML plan | Trevor |
 | 2026-12-07 | Chose three interactions to try: fig02 hover + zoom, fig05 groups on/off, fig12 hover | Course needs at least three interactive figures | fig09 step through months / hover | Trevor |
+| 2026-12-07 | Kept the three tried interactions (fig02 hover + zoom, fig05 groups on/off, fig12 hover) for the HTML report ("okay thats good") | Tried them in Prompt 7.4 | fig09 hover as the third | Trevor |
 | 2026-12-07 | Left the choice of figure fixes to the assistant ("whatever you think is best"); the assistant fixed fig01, fig02 and fig06 (see documentation/figure_review.md) | | Leave all figures as they were | Trevor (delegated) |
 
 ## Working notes

@@ -3,9 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Trevor: install plotly, run scratch/part7_interaction_trials.R, say which interactions are worth building.
-2. Look at the revised fig01, fig02, fig06 (before/after in scratch/before_after/).
-3. Prompt 7.5: write documentation/interactive_plan.md.
+1. Trevor: answer the 3 choices at the bottom of documentation/interactive_plan.md (fig05 vs fig09, fig02 sample, explorer controls).
+2. Part 8: plan the two models (Prompt 8.1).
 4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
 5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
@@ -67,8 +66,8 @@ Ticked only when the checkpoint has actually passed.
 - [x] Six figures prototyped (7.2), 2026-12-02: scripts/08_figures.R (titles are placeholders until Trevor writes his findings)
 - [x] Figure review written (7.3), 2026-12-02: documentation/figure_review.md; Trevor picks which problems to fix
 - [x] Fixes from the review made (7.3), 2026-12-07: fig01, fig02, fig06; before/after in scratch/before_after/
-- [ ] Interaction trials (7.4): script + notes written 2026-12-07 (documentation/interaction_trials.md); waits on Trevor installing plotly and looking at them
-- [ ] HTML plan (7.5)
+- [x] Interaction trials (7.4), 2026-12-07: Trevor ran them and kept fig02 hover + zoom, fig05 groups on/off, fig12 hover
+- [x] HTML plan drafted (7.5), 2026-12-07: documentation/interactive_plan.md; 3 open choices for Trevor at the bottom
 
 **Part 8. Predict**
 - [ ] Plan predictors (8.1) · Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)
