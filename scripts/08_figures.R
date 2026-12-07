@@ -2,10 +2,10 @@
 # Part 7 (Prompt 7.2): the six report figures, each tied to a sub-question in
 # documentation/eda_plan.md and numbered to match it.
 #
-#   fig01  Q1  Delivered cost, all deliveries ............ histogram   (1 variable)
-#   fig02  Q2  Cost vs heat content, by coal type ......... scatter     (3 variables)
+#   fig01  Q1  Delivered cost, stacked by coal type ...... histogram   (2 variables)
+#   fig02  Q2  Cost vs heat content, a panel per coal type  scatter     (3 variables)
 #   fig05  Q5  Contract vs spot inside each coal type ..... box plot    (3 variables)
-#   fig06  Q6  Median cost by transport mode .............. bar chart   (2 variables)
+#   fig06  Q6  Median cost by transport mode, by coal type  bar chart   (3 variables)
 #   fig09  Q9  Monthly median cost by coal type ........... line chart  (3 variables)
 #   fig12  Q12 Correlation matrix ......................... heat map    (12 variables)
 #
@@ -51,22 +51,28 @@ tab1 <- data.frame(Deliveries = nrow(dc), Q1 = round(q[1], 2), Median = round(q[
                    Mean = round(mean(dc$cost_per_mmbtu), 2), `Above $5` = sum(dc$cost_per_mmbtu > 5),
                    `Above $10 (off the chart)` = n_over10, check.names = FALSE)
 title_1 <- paste0("Half of 2024 coal deliveries cost between ", money(q[1]), " and ", money(q[3]), " per MMBtu")
-p1 <- ggplot(dc, aes(x = cost_per_mmbtu)) +
-  geom_histogram(binwidth = 0.25, boundary = 0, fill = col_single, colour = "white", linewidth = 0.3) +
+# Bars are stacked by coal type (Prompt 7.3 fix, 2026-12-07): the outline is still all deliveries,
+# and the colors show which coal type makes up each part of it.
+tab1b <- data.frame(`Coal type` = levels(dc$coal_type), Deliveries = as.vector(table(dc$coal_type)),
+                    Median = round(tapply(dc$cost_per_mmbtu, dc$coal_type, median), 2), check.names = FALSE, row.names = NULL)
+p1 <- ggplot(dc, aes(x = cost_per_mmbtu, fill = coal_type)) +
+  geom_histogram(binwidth = 0.25, boundary = 0, colour = "white", linewidth = 0.25, position = position_stack(reverse = TRUE)) +
   geom_vline(xintercept = q[2], linetype = "dashed", colour = "#1a1a1a", linewidth = 0.5) +
   annotate("text", x = q[2] + 0.15, y = Inf, vjust = 1.6, hjust = 0, size = 3.4,
-           label = paste0("Median ", money(q[2]))) +
+           label = paste0("Median, all deliveries: ", money(q[2]))) +
   coord_cartesian(xlim = c(0, 10)) +
+  scale_fill_manual(values = pal_coal_type, name = "Coal type") +
   scale_x_continuous(breaks = 0:10, labels = function(x) paste0("$", x)) +
   scale_y_continuous(expand = expansion(mult = c(0, .05))) +
-  labs(title = wrap_title(title_1), subtitle = wrap_subtitle("Number of deliveries in each $0.25 price band"),
+  labs(title = wrap_title(title_1), subtitle = wrap_subtitle("Number of deliveries in each $0.25 price band, stacked by coal type"),
        x = "Delivered cost (dollars per million Btu)", y = "Deliveries",
        caption = fig_caption(nrow(dc), paste0(n_over10, " deliveries above $10 are counted but sit beyond the right edge; 1 row with no cost is excluded."))) +
   theme_project()
 save_fig(p1, "fig01_cost_distribution")
 show("fig01 (Q1) histogram", tab1,
      map_tab(`x axis` = "Delivered cost, $/MMBtu [numeric, continuous]", `y axis` = "Count of deliveries [numeric, computed]",
-             color = "none (one series)", size = "none", shape = "none", panel = "none"))
+             color = "Coal type [categorical, 4 groups] (stacked)", size = "none", shape = "none", panel = "none"))
+print(tab1b, row.names = FALSE)
 
 # =====================================================================
 # fig02 (Q2): cost vs heat content, colored by coal type
@@ -82,22 +88,30 @@ tab2 <- rbind(tab2, data.frame(`Coal type` = "All", Deliveries = nrow(dc),
                                `Median heat (MMBtu/ton)` = round(median(dc$heat_mmbtu_per_ton), 2),
                                `Median cost ($/MMBtu)` = round(median(dc$cost_per_mmbtu), 2),
                                `Correlation heat-cost within type` = round(r_heat, 2), check.names = FALSE))
-title_2 <- paste0("Across all deliveries, more heat per ton goes with a higher cost per MMBtu (correlation ", sprintf("%.2f", r_heat), ")")
+# One panel per coal type (Prompt 7.3 fix, 2026-12-07), so the within-type pattern is visible.
+# Each panel's heading gives its own correlation and row count.
+r_in <- tab2$`Correlation heat-cost within type`[match(levels(dc$coal_type), tab2$`Coal type`)]
+n_in <- tab2$Deliveries[match(levels(dc$coal_type), tab2$`Coal type`)]
+strip2 <- setNames(paste0(levels(dc$coal_type), "\ncorrelation ", sprintf("%.2f", r_in), ", ", n_lab(n_in),
+                          ifelse(n_in < 30, " (under 30)", "")), levels(dc$coal_type))
+r_main <- r_in[1:2]
+title_2 <- paste0("Overall correlation of heat and cost is ", sprintf("%.2f", r_heat), "; inside bituminous it is ",
+                  sprintf("%.2f", r_main[1]), " and inside subbituminous ", sprintf("%.2f", r_main[2]))
 set.seed(314)                                        # draw order only; no randomness in the data shown
 p2 <- ggplot(dc[sample(nrow(dc)), ], aes(x = heat_mmbtu_per_ton, y = cost_per_mmbtu, colour = coal_type)) +
-  geom_point(size = 1.1, alpha = 0.45, stroke = 0) +
+  geom_point(size = 0.9, alpha = 0.4, stroke = 0) +
+  facet_wrap(~ coal_type, ncol = 2, scales = "free_x", labeller = as_labeller(strip2)) +
   coord_cartesian(ylim = c(0, 10)) +
-  scale_colour_manual(values = pal_coal_type, drop = FALSE, name = "Coal type",
-                      guide = guide_legend(override.aes = list(size = 3, alpha = 1))) +
+  scale_colour_manual(values = pal_coal_type, drop = FALSE, guide = "none") +
   scale_y_continuous(breaks = seq(0, 10, 2), labels = function(x) paste0("$", x)) +
-  labs(title = wrap_title(title_2), subtitle = "Each dot is one delivery",
+  labs(title = wrap_title(title_2), subtitle = wrap_subtitle("Each dot is one delivery. Heat-content axes differ by panel so each cloud fills its panel."),
        x = "Heat content (million Btu per ton)", y = "Delivered cost ($ per million Btu)",
        caption = fig_caption(nrow(dc), paste0(n_over10, " deliveries above $10 are beyond the top edge."))) +
-  theme_project()
-save_fig(p2, "fig02_cost_vs_heat_by_coal_type")
+  theme_project() + theme(panel.spacing = unit(14, "pt"))
+save_fig(p2, "fig02_cost_vs_heat_by_coal_type", height = 5.6)
 show("fig02 (Q2) scatter", tab2,
      map_tab(`x axis` = "Heat content, MMBtu/ton [numeric, continuous]", `y axis` = "Delivered cost, $/MMBtu [numeric, continuous]",
-             color = "Coal type [categorical, 4 groups]", size = "none", shape = "none", panel = "none"))
+             color = "Coal type [categorical, 4 groups] (same as panel)", size = "none", shape = "none", panel = "Coal type [categorical, 4 panels]"))
 
 # =====================================================================
 # fig05 (Q5): contract vs spot inside each coal type
@@ -132,33 +146,39 @@ show("fig05 (Q5) box plot", tab5,
              color = "Purchase group [categorical, 2 groups]", size = "none", shape = "none", panel = "none"))
 
 # =====================================================================
-# fig06 (Q6): median cost by transport mode (modes with 30+ deliveries)
+# fig06 (Q6): median cost by transport mode, inside each coal type
+# (Prompt 7.3 fix, 2026-12-07: modes carry different coal types, so modes are compared
+#  within a coal type. Groups under 30 deliveries are left out and listed in the caption.)
 # =====================================================================
-tab6 <- aggregate(cost_per_mmbtu ~ transport_primary, dc, function(x) c(Deliveries = length(x), Median = round(median(x), 3)))
-tab6 <- do.call(data.frame, tab6); names(tab6) <- c("Code", "Deliveries", "Median")
-tab6$`Transport mode` <- lab_transport[tab6$Code]
+tab6 <- aggregate(cost_per_mmbtu ~ coal_type + transport_primary, dc, function(x) c(Deliveries = length(x), Median = round(median(x), 3)))
+tab6 <- do.call(data.frame, tab6); names(tab6) <- c("Coal type", "Code", "Deliveries", "Median")
+tab6$`Transport mode` <- unname(lab_transport[tab6$Code])
 tab6$Shown <- ifelse(tab6$Deliveries >= 30, "yes", "no (under 30 rows)")
-tab6 <- tab6[order(tab6$Median), c("Transport mode", "Code", "Deliveries", "Median", "Shown")]
-d6 <- tab6[tab6$Shown == "yes", ]
-d6$`Transport mode` <- factor(d6$`Transport mode`, levels = d6$`Transport mode`)     # ordered by median, low to high
-hidden6 <- tab6[tab6$Shown != "yes", ]
-mm6 <- setNames(d6$Median, as.character(d6$`Transport mode`))
-title_6 <- paste0("Median cost: conveyor ", money(mm6["Conveyor"]), ", rail ", money(mm6["Rail"]),
-                  ", river ", money(mm6["River barge"]), ", truck ", money(mm6["Truck"]), " per MMBtu")
-p6 <- ggplot(d6, aes(x = `Transport mode`, y = Median)) +
-  geom_col(width = 0.62, fill = col_single) +
-  geom_text(aes(label = money(Median)), vjust = -0.5, size = 3.6, colour = "#1a1a1a") +
-  geom_text(aes(y = 0, label = n_lab(Deliveries)), vjust = 1.6, size = 3.1, colour = "#444444") +
-  scale_y_continuous(labels = function(x) paste0("$", x), expand = expansion(mult = c(0.08, 0.12))) +
-  labs(title = wrap_title(title_6), subtitle = "Median delivered cost by primary transport mode, lowest to highest",
+tab6 <- tab6[order(tab6$`Coal type`, tab6$Median), c("Coal type", "Transport mode", "Code", "Deliveries", "Median", "Shown")]
+d6 <- tab6[tab6$Shown == "yes" & tab6$`Coal type` %in% c("Bituminous", "Subbituminous"), ]
+d6$`Coal type` <- droplevels(factor(d6$`Coal type`, levels = order_coal_type))
+d6$`Transport mode` <- factor(d6$`Transport mode`, levels = c("Conveyor", "Rail", "River barge", "Truck"))   # same order in both panels
+hidden6 <- tab6[!(paste(tab6$`Coal type`, tab6$Code) %in% paste(d6$`Coal type`, d6$Code)), ]
+mm <- function(ct, mode) money(d6$Median[d6$`Coal type` == ct & d6$`Transport mode` == mode])
+title_6 <- paste0("Within bituminous: rail ", mm("Bituminous", "Rail"), ", river ", mm("Bituminous", "River barge"), ", truck ",
+                  mm("Bituminous", "Truck"), ". Within subbituminous: conveyor ", mm("Subbituminous", "Conveyor"),
+                  ", rail ", mm("Subbituminous", "Rail"), " (median $/MMBtu)")
+p6 <- ggplot(d6, aes(x = `Transport mode`, y = Median, fill = `Coal type`)) +
+  geom_col(width = 0.62) +
+  geom_text(aes(label = money(Median)), vjust = -0.5, size = 3.4, colour = "#1a1a1a") +
+  geom_text(aes(y = 0, label = n_lab(Deliveries)), vjust = 1.6, size = 2.9, colour = "#444444") +
+  facet_grid(. ~ `Coal type`, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = pal_coal_type, guide = "none") +
+  scale_y_continuous(labels = function(x) paste0("$", x), expand = expansion(mult = c(0.1, 0.12))) +
+  labs(title = wrap_title(title_6), subtitle = wrap_subtitle("Median delivered cost by primary transport mode, inside each coal type"),
        x = "Primary transport mode (longest leg of the trip)", y = "Median delivered cost ($ per million Btu)",
-       caption = fig_caption(sum(d6$Deliveries), paste0("Left out (under 30 deliveries each): ",
-                             paste0(hidden6$`Transport mode`, " (", hidden6$Deliveries, ")", collapse = ", "), "."))) +
-  theme_project() + theme(panel.grid.major.x = element_blank())
-save_fig(p6, "fig06_median_cost_by_transport_mode")
+       caption = fig_caption(sum(d6$Deliveries), paste0("Left out (under 30 deliveries, or lignite/other coal): ",
+                             paste0(hidden6$`Coal type`, " by ", tolower(hidden6$`Transport mode`), " (", hidden6$Deliveries, ")", collapse = ", "), "."))) +
+  theme_project() + theme(panel.grid.major.x = element_blank(), panel.spacing = unit(18, "pt"))
+save_fig(p6, "fig06_median_cost_by_transport_mode", height = 4.9)
 show("fig06 (Q6) bar chart", tab6,
-     map_tab(`x axis` = "Primary transport mode [categorical, ordered by median]", `y axis` = "Median delivered cost, $/MMBtu [numeric, computed]",
-             color = "none (one series)", size = "none", shape = "none", panel = "none"))
+     map_tab(`x axis` = "Primary transport mode [categorical, fixed order]", `y axis` = "Median delivered cost, $/MMBtu [numeric, computed]",
+             color = "Coal type [categorical] (same as panel)", size = "none", shape = "none", panel = "Coal type [categorical, 2 panels]"))
 
 # =====================================================================
 # fig09 (Q9): monthly median cost by coal type

@@ -99,3 +99,17 @@ Standards check, all six figures: white background, light gridlines, no 3-D, one
 3. Cells use different row counts: 4,607 to 5,128 rows, because of missing moisture and contract dates. This is stated in the caption only.
 
 **Different form?** For the decision-maker's question ("what goes with price?"), a sorted bar or dot chart of each variable's correlation with cost would be faster to read. The course requires the heat map itself (Part 6), so the heat map stays and that chart could be an extra.
+
+---
+
+## Fixes made (2026-12-07)
+
+Trevor left the choice to the assistant ("whatever you think is best"). The assistant fixed the three problems most likely to make a reader take away something the table does not show. Old and new versions side by side: `scratch/before_after/` (not in Git).
+
+| Figure | Problem fixed | Change |
+| --- | --- | --- |
+| fig01 | Couldn't show whether the two peaks are two coal types (Trevor's Q1 expectation) | Bars stacked by coal type; outline is still all 5,127 deliveries |
+| fig02 | Title gave the overall correlation (0.52) while within-type correlations are 0.13–0.36 | One panel per coal type, each heading shows its own correlation and count; placeholder title gives both numbers |
+| fig06 | Each mode carried different coal types | Bars by transport mode inside each coal type (groups under 30 left out and listed in the caption) |
+
+Not changed: fig05, fig09, fig12 (their problems are stated in their captions or are a choice for Trevor, such as the zoomed y-axis on fig09).

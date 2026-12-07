@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Trevor: look at the six figures and documentation/figure_review.md; choose which problems to fix (7.3).
-2. Prompt 7.4: try interactions in scratch/ (plotly or similar; ask before installing).
+1. Trevor: install plotly, run scratch/part7_interaction_trials.R, say which interactions are worth building.
+2. Look at the revised fig01, fig02, fig06 (before/after in scratch/before_after/).
 3. Prompt 7.5: write documentation/interactive_plan.md.
 4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
 5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
@@ -66,7 +66,8 @@ Ticked only when the checkpoint has actually passed.
 - [x] One style and palette (7.1), 2026-12-02: scripts/07_style.R, output/style/colors.json, fig00 palette check
 - [x] Six figures prototyped (7.2), 2026-12-02: scripts/08_figures.R (titles are placeholders until Trevor writes his findings)
 - [x] Figure review written (7.3), 2026-12-02: documentation/figure_review.md; Trevor picks which problems to fix
-- [ ] Interaction trials (7.4)
+- [x] Fixes from the review made (7.3), 2026-12-07: fig01, fig02, fig06; before/after in scratch/before_after/
+- [ ] Interaction trials (7.4): script + notes written 2026-12-07 (documentation/interaction_trials.md); waits on Trevor installing plotly and looking at them
 - [ ] HTML plan (7.5)
 
 **Part 8. Predict**

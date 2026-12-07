@@ -74,8 +74,8 @@ wrap_title    <- function(x) wrap_text(x, 64)
 wrap_subtitle <- function(x) wrap_text(x, 84)
 
 # ---- Caption: source and number of rows shown ----
-fig_caption <- function(rows_shown, note = NULL, width = 125) {
-  paste(c(wrap_text("Source: U.S. EIA Form EIA-923, Schedule 2 (fuel receipts and costs), 2024 final data; coal deliveries to regulated utility plants.", width),
+fig_caption <- function(rows_shown, note = NULL, width = 118) {
+  paste(c(wrap_text("Source: U.S. EIA Form EIA-923, Schedule 2, 2024 final data; coal deliveries to regulated utility plants.", width),
           wrap_text(paste0("Rows shown: ", format(rows_shown, big.mark = ","), " deliveries.",
                            if (!is.null(note)) paste0(" ", note) else ""), width)), collapse = "\n")
 }
