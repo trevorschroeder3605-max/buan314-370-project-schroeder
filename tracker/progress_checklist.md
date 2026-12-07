@@ -3,9 +3,11 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Prompt 6.2: compute the tables for all 12 sub-questions.
-2. Optional: reword Q10 expectation ("plants" vs. "mines").
-3. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4. (Check Milestone 1's due date: it asks for the statements.)
+1. Trevor: look at the six figures and documentation/figure_review.md; choose which problems to fix (7.3).
+2. Prompt 7.4: try interactions in scratch/ (plotly or similar; ask before installing).
+3. Prompt 7.5: write documentation/interactive_plan.md.
+4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
+5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
 ## Milestones
 
@@ -61,7 +63,11 @@ Ticked only when the checkpoint has actually passed.
 - [ ] Trevor writes "What I found" for Q1–Q12 in his own words (deferred 2026-12-02; Q1 gist given, start there)
 
 **Part 7. Visualize**
-- [ ] One style and palette (7.1) · Six figures (7.2–7.3) · Interaction trials (7.4) · HTML plan (7.5)
+- [x] One style and palette (7.1), 2026-12-02: scripts/07_style.R, output/style/colors.json, fig00 palette check
+- [x] Six figures prototyped (7.2), 2026-12-02: scripts/08_figures.R (titles are placeholders until Trevor writes his findings)
+- [x] Figure review written (7.3), 2026-12-02: documentation/figure_review.md; Trevor picks which problems to fix
+- [ ] Interaction trials (7.4)
+- [ ] HTML plan (7.5)
 
 **Part 8. Predict**
 - [ ] Plan predictors (8.1) · Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)

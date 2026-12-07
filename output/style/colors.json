@@ -1,0 +1,31 @@
+{
+  "coal_type": {
+    "Bituminous": "#257de0",
+    "Subbituminous": "#f47230",
+    "Lignite": "#00b894",
+    "Other coal": "#8c8c8c"
+  },
+  "purchase_group": {
+    "Contract": "#6a4ce2",
+    "Spot": "#f2a600"
+  },
+  "single": "#4a5866",
+  "diverging": {
+    "low": "#257de0",
+    "mid": "#efefef",
+    "high": "#ec4647"
+  },
+  "transport_labels": {
+    "RR": "Rail",
+    "RV": "River barge",
+    "TR": "Truck",
+    "TC": "Conveyor",
+    "TP": "Tidewater pier",
+    "WT": "Other water",
+    "Not reported": "Not reported"
+  },
+  "order": {
+    "coal_type": ["Bituminous", "Subbituminous", "Lignite", "Other coal"],
+    "purchase_group": ["Contract", "Spot"]
+  }
+}

@@ -11,3 +11,6 @@
 | 7 | Keep contract vs. spot as the lead of the problem statements, given it barely relates to price overall (−0.02)? | Trevor (before the rewrite) | Answered 2026-12-02 | No: lead with "what drives the price"; contract vs. spot is one of three drivers. |
 | 8 | Heat content and moisture correlate −0.96: which one goes in the models? | Trevor (Part 8) | Open | |
 | 9 | What exactly is one row, since plant + month + supplier + purchase type is not unique (2,466 repeats)? | Trevor + data dictionary (Part 5) | Open | |
+| 10 | Figure titles must be my own finding sentences (Prompt 7.2). Placeholders built from numbers are in place until then. | Trevor (after "What I found") | Open | |
+| 11 | Which problems from documentation/figure_review.md to fix (Prompt 7.3)? | Trevor | Open | |
+| 12 | Is ggplot2 installed on my Mac? scripts/07_style.R stops with a message if not; installing needs my OK. | Trevor | Open | |
