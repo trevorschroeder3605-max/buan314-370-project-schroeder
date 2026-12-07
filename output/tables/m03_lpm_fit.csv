@@ -1,0 +1,14 @@
+"Measure","Value"
+"Rows used",5127
+"Rows left out (missing above_median)",1
+"R-squared",0.3203
+"Smallest predicted probability",-0.0365
+"Largest predicted probability",1.3291
+"Predictions below 0 (count)",14
+"Predictions below 0 (share)",0.0027
+"Predictions above 1 (count)",92
+"Predictions above 1 (share)",0.0179
+"Share classified correctly (cutoff 0.5)",0.7513
+"Share correct by always guessing the more common category",0.5011
+"Share of yes rows in the data",0.4989
+"Average predicted probability",0.4989

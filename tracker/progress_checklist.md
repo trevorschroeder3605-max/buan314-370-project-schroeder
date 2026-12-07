@@ -3,8 +3,8 @@
 Ticked only when the checkpoint has actually passed.
 
 ## Where to pick up next
-1. Trevor: choose predictors for each model and write one sentence per predictor on the expected direction (documentation/model_plan.md), before fitting.
-2. Then Prompts 8.2-8.4.
+1. Part 9: replication package (master script, package versions, fresh-copy test).
+2. Then Parts 10-13 (reports, presentation).
 4. Trevor: write "What I found" for Q1-Q12 (gist for Q1 already given); then replace the placeholder figure titles with his sentences; then 6.3.
 5. At the end of the project: rewrite the three problem statements in my own words and run Prompt 1.4.
 
@@ -70,8 +70,11 @@ Ticked only when the checkpoint has actually passed.
 - [x] HTML plan drafted (7.5), 2026-12-07: documentation/interactive_plan.md; 3 open choices for Trevor at the bottom
 
 **Part 8. Predict**
-- [ ] Plan predictors (8.1): evidence + documentation/model_plan.md drafted 2026-12-07; waits on Trevor choosing predictors and writing expected directions
-- [ ] Regression (8.2) · Linear probability model (8.3) · Three scenarios (8.4) · Check my reading (8.5)
+- [x] Plan predictors (8.1), 2026-12-07: predictors chosen (delegated), Trevor's expected directions recorded before fitting
+- [x] Regression (8.2), 2026-12-07: R-squared 0.372, RMSE $1.02, 5,127 rows; three rows checked by hand
+- [x] Linear probability model (8.3), 2026-12-07: R-squared 0.320; 75.1% correct vs 50.1% majority; 14 below 0, 92 above 1
+- [x] Three scenarios (8.4), 2026-12-07: output/tables/m04_scenarios.csv (cases proposed by the assistant; none outside the data)
+- [ ] Check my reading (8.5): waits on Trevor's interpretation sentences
 
 **Part 9. Replication package**
 - [ ] Master script + README (9.1) · Package versions (9.2) · Fresh-copy test (9.3)

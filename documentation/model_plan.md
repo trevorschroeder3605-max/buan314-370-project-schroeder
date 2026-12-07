@@ -36,9 +36,20 @@ Drafted by the assistant on 2026-12-07 from `scripts/09_model_candidates.R`. **N
 
 **The course rule is met:** across the two models there is at least one categorical and one numeric predictor.
 
-## Trevor's choices (fill in before fitting)
+## Choices (2026-12-07, before fitting)
 
-| Model | Predictors chosen | For each predictor: expected direction, and why (one sentence) |
-| --- | --- | --- |
-| Cost ($/MMBtu) | | |
-| Above monthly median (1/0) | | |
+Trevor asked the assistant to choose the predictors. The assistant chose the same four for both models: heat content, ash, transport mode and purchase group.
+
+- **Coal type and moisture were left out** because each correlates above 0.8 with heat content.
+- **Heat content was kept over moisture** because it has no missing rows.
+
+Trevor then picked the direction he expects for each predictor, before anything was fitted:
+
+| Predictor | Trevor's expected direction (cost, and the chance of being above the monthly median) |
+| --- | --- |
+| Heat content (MMBtu/ton) | Higher heat goes with higher cost |
+| Ash (%) | Higher ash goes with lower cost |
+| Transport mode (vs Rail) | Truck costs more than rail; river barge costs more than rail; conveyor costs less than rail |
+| Purchase group: Spot (vs Contract) | Spot goes with higher cost |
+
+Fitted models and their numbers: `documentation/model_results.md` (written by `scripts/10_models.R`).

@@ -54,6 +54,7 @@ Form EIA-923, Schedule 2 (Fuel Receipts and Costs), 2024 final data, published b
 | 7 | 07_style.R | Project figure style and fixed colors; sample palette figure | none | output/style/colors.json, output/figures/fig00_palette_check | ggplot2, jsonlite (optional) |
 | 8 | 08_figures.R | The six report figures (PNG + PDF, 6.5 in wide) with the summary table behind each | data/processed/coal_receipts_2024.csv | output/figures/fig01, fig02, fig05, fig06, fig09, fig12 | ggplot2 |
 | 9 | 09_model_candidates.R | Evidence for candidate predictors (fits nothing) | data/processed/coal_receipts_2024.csv | output/tables/m01_*.csv | base R |
+| 10 | 10_models.R | Fits the cost regression and the linear probability model; three scenario predictions | data/processed/coal_receipts_2024.csv | output/tables/m02-m04, output/figures/figm1-figm3, documentation/model_results.md | ggplot2 |
 
 ## AI-use statement
 

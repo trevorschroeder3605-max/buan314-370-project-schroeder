@@ -1,0 +1,4 @@
+"Case","Heat content (MMBtu/ton)","Ash (%)","Transport mode","Purchase group","Outside the data?","Predicted cost ($/MMBtu)","Predicted probability above median"
+"A: Western subbituminous by rail, contract",17.7,4.8,"Rail","Contract","no",2.101,0.269
+"B: Eastern bituminous by river barge, spot",23.18,9.1,"River barge","Spot","no",2.649,0.421
+"C: Bituminous by truck, contract",22.61,11,"Truck","Contract","no",3.861,0.925

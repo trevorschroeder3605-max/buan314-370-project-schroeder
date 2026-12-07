@@ -18,6 +18,8 @@ Decisions are Trevor's. The assistant logs them when they're made; suggestions i
 | 2026-12-07 | Chose three interactions to try: fig02 hover + zoom, fig05 groups on/off, fig12 hover | Course needs at least three interactive figures | fig09 step through months / hover | Trevor |
 | 2026-12-07 | Kept the three tried interactions (fig02 hover + zoom, fig05 groups on/off, fig12 hover) for the HTML report ("okay thats good") | Tried them in Prompt 7.4 | fig09 hover as the third | Trevor |
 | 2026-12-07 | HTML plan: fig09 hover replaces fig05 on/off as the third interactive figure; fig02 keeps all 5,127 dots; explorer controls = coal type + purchase group | fig05's toggle added little; 5,127 is only 2.5% over the guide | Keep fig05; 5,000-dot sample; coal type + transport mode | Trevor |
+| 2026-12-07 | Left the choice of model predictors to the assistant ("do number 1 for me"); assistant chose heat content, ash, transport mode, purchase group for both models | Coal type and moisture each correlate above 0.8 with heat | Coal type instead of heat; moisture instead of heat | Trevor (delegated) |
+| 2026-12-07 | Expected directions before fitting: heat +, ash -, spot +, truck and river barge above rail, conveyor below rail | Recorded before fitting (course Part 8) | | Trevor |
 | 2026-12-07 | Left the choice of figure fixes to the assistant ("whatever you think is best"); the assistant fixed fig01, fig02 and fig06 (see documentation/figure_review.md) | | Leave all figures as they were | Trevor (delegated) |
 
 ## Working notes
