@@ -1,7 +1,8 @@
 # fresh_copy_test.R
 # Prompt 9.3: proof that the repository reproduces the results by itself.
 # 1. Downloads a fresh copy of the repository from GitHub into a NEW temporary folder outside this project.
-# 2. Following only the README: restores the packages, then runs the master script there, in a separate R session.
+# 2. Removes the outputs that come with the download (so they must be rebuilt), then, following only the README,
+#    restores the packages and runs the master script there, in a separate R session.
 # 3. Compares the processed data, every table, every figure and the generated documents with this project.
 # Nothing is copied from this working folder into the fresh copy. Nothing is fixed: problems are only listed.
 # The temporary folder is kept until you delete it (the last line printed says how).
@@ -21,6 +22,14 @@ download.file(repo_zip, zip_file, mode = "wb", quiet = TRUE)
 unzip(zip_file, exdir = test_dir)
 fresh <- list.dirs(test_dir, recursive = FALSE)[1]
 message("Fresh copy: ", fresh)
+
+# The repository already contains the outputs, so a run that did nothing would still "match".
+# Remove every regenerated output from the fresh copy first, so the run has to rebuild them.
+removed <- c(list.files(file.path(fresh, "data/processed"), pattern = "\\.csv$", full.names = TRUE),
+             list.files(file.path(fresh, "output"), recursive = TRUE, full.names = TRUE))
+removed <- removed[!grepl("\\.gitkeep$", removed)]
+unlink(removed)
+message("Removed ", length(removed), " output files from the fresh copy before running")
 
 problems <- character(0)
 rscript <- file.path(R.home("bin"), "Rscript")
@@ -74,7 +83,7 @@ print(res[c("File", "Result")], row.names = FALSE, right = FALSE)
 n_ok <- sum(res$Result == "match")
 writeLines(c("# Fresh-copy test (Prompt 9.3)", "",
              paste0("Run on ", format(Sys.time(), "%Y-%m-%d %H:%M %Z"), " with ", R.version.string, " on ", utils::sessionInfo()$running, "."),
-             paste0("Fresh copy downloaded from GitHub (master) into a temporary folder; packages restored with scripts/install_packages.R; master script run in a separate R session in ", run_secs, " seconds."),
+             paste0("Fresh copy downloaded from GitHub (master) into a temporary folder; its ", length(removed), " output files (processed data, tables, figures, colors) were removed so the run had to rebuild them; packages restored with scripts/install_packages.R; master script run in a separate R session in ", run_secs, " seconds."),
              paste0("Result: ", n_ok, " of ", nrow(res), " files match."),
              "PDFs are compared without their creation and modification times; generated documents without their run-time lines.", "",
              if (length(problems)) c("**Problems (nothing was fixed):**", paste0("- ", problems), "") else "No step failed.", "",
