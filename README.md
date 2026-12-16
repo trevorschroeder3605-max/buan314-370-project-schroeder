@@ -4,19 +4,19 @@
 
 | Deliverable | Link |
 | --- | --- |
-| Static report (PDF) | *added at Part 10* |
-| Interactive report | *added at Part 11 (GitHub Pages)* |
+| Static report (PDF) | [report/static_report.pdf](report/static_report.pdf) |
+| Interactive report | https://trevorschroeder3605-max.github.io/buan314-370-project-schroeder/ (source: [docs/index.html](docs/index.html)) |
 | Recorded presentation | *added at Part 12* |
 | Repository | https://github.com/trevorschroeder3605-max/buan314-370-project-schroeder |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## Problem statements
 
-*Drafts. Final wording will be Trevor's own; see [documentation/proposal.md](documentation/proposal.md).*
+*In Trevor's own words (same as section 1 of both reports).*
 
-- **Descriptive:** how the delivered price of coal ($ per MMBtu) differed by what was bought (coal quality), how it was shipped (transport mode) and how it was bought (contract vs. spot, supplier) across coal deliveries to U.S. regulated utility plants in 2024.
-- **Predictive:** at the time a delivery is arranged, estimate its price ($ per MMBtu) and whether it will cost more than that month's median (yes/no).
-- **Prescriptive:** how to split next year's coal between contract and spot, and across suppliers, to minimize cost within supply-security and capacity limits.
+- **Descriptive:** From a descriptive standpoint, a procurement manager at the U.S. electric utility plant needs to be able to describe how the final price of coal in dollars per million Btu differentiates by coal type, heat content, moisture, ash, sulfur, how it's shipped, and how it was originally bought across the 5,128 coal delivery data rows to understand better which of these goes with higher prices.
+- **Predictive:** Looking at it from a predictive way, procurement managers can benefit from understanding while the coal delivery is being arranged. If the variables of heat content, ash, transport mode and purchase type are known, able to estimate what the delivery price will most likely be (regression), and if it's going to cost more than the current month's median.
+- **Prescriptive:** Analyzing the data from a prescriptive standpoint, given the estimates, a purchasing manager can understand what share of next year's coal should be split up between contract and spot purchasing, which shipping modes, and which suppliers, to try and minimize the total cost while also keeping a minimum share under contract for security if market rates increase significantly, and also staying within each of the suppliers' capacity.
 
 ## Data
 
@@ -29,15 +29,15 @@
 ## Software needed
 
 - R (developed with R 4.6.1) and RStudio.
-- R packages: readxl and ggplot2 (jsonlite optional). The exact versions are in [documentation/software_versions.txt](documentation/software_versions.txt) and [documentation/package_versions.csv](documentation/package_versions.csv).
+- R packages: readxl, ggplot2 and jsonlite. The exact versions are in [documentation/software_versions.txt](documentation/software_versions.txt) and [documentation/package_versions.csv](documentation/package_versions.csv).
 
 ## How to run (5 steps)
 
 1. Download this repository: on GitHub click **Code → Download ZIP** and unzip it (or clone it).
 2. Open `buan314-370-project-schroeder.Rproj` in RStudio. This sets the working folder, and every script uses paths relative to it.
 3. Install the packages once. In the RStudio Console, run `source("scripts/install_packages.R")`.
-4. Run everything: `source("scripts/00_run_all.R")`. It runs scripts 01 to 10 in order and prints the time each one took and every file it wrote.
-5. The results are in `data/processed/`, `output/tables/`, `output/figures/` and `documentation/`.
+4. Run everything: `source("scripts/00_run_all.R")`. It runs scripts 01 to 12 in order and prints the time each one took and every file it wrote.
+5. The results are in `data/processed/`, `output/tables/`, `output/figures/`, `documentation/`, `report/static/` (LaTeX inputs and `report/overleaf_upload.zip`) and `docs/index.html` (the interactive report, with its data rebuilt).
 
 **Expected run time:** under 1 minute (about 20 seconds on a laptop; most of it is reading the raw Excel file).
 
@@ -49,12 +49,12 @@ To check that a fresh download reproduces every output, run `source("scripts/fre
 | --- | --- |
 | data/raw/ | The EIA files exactly as downloaded; never edited |
 | data/processed/ | The analysis-ready file written by the scripts |
-| scripts/ | Numbered R scripts (01-10), the master script (00), package installer and fresh-copy test |
+| scripts/ | Numbered R scripts (01-12), the master script (00), package installer and fresh-copy test |
 | output/tables/ | Summary tables (q01-q12 exploration, m01-m04 models) |
 | output/figures/ | Report figures (fig01-fig12, figm1-figm3) as PNG and PDF |
 | output/style/ | Project colors for the HTML report (`colors.json`) |
 | documentation/ | Proposal, provenance, audit, cleaning plan, codebook, wrangling log, validation, exploration plan, model plan and results, figure review, interactive plan, software versions, prompt log, postmortem |
-| report/static/ | LaTeX source for Overleaf and the compiled PDF |
+| report/ | `static_report.pdf` (compiled in Overleaf); `static/` holds the LaTeX source |
 | docs/ | The interactive report (`index.html`), served by GitHub Pages |
 | presentation/ | Slides (PDF) and the link to the recording |
 | tracker/ | Working trackers: progress checklist, charts list, findings, decisions, open questions |
@@ -78,8 +78,14 @@ To check that a fresh download reproduces every output, run `source("scripts/fre
 | 8 | 08_figures.R | The six report figures, each tied to a sub-question in documentation/eda_plan.md and numbered to match it. | data/processed/coal_receipts_2024.csv (processed data only) | output/figures/fig01_... to fig12_... (.png and .pdf) | ggplot2 |
 | 9 | 09_model_candidates.R | Candidate predictors for the two models, with the evidence behind each. | data/processed/coal_receipts_2024.csv | output/tables/m01_candidates_numeric.csv, m01_candidates_categorical.csv, m01_candidate_pairs.csv, m01_not_allowed.csv | base R |
 | 10 | 10_models.R | The two linear models, fitted on all rows of the processed data. | data/processed/coal_receipts_2024.csv | output/tables/m02_* (model 1), m03_* (model 2), m04_scenarios.csv output/figures/figm1_*, figm2_*, figm3_* (PNG + PDF) documentation/model_results.md (AUTO block: equations and fit, numbers only) | ggplot2 (figures, through scripts/07_style.R) |
+| 11 | 11_report_tables.R | Build everything the LaTeX report takes from the project's output files, so that no number in the report is typed by hand. | output/tables/*.csv, output/figures/*.pdf, documentation/codebook.md, documentation/wrangling_log.md | report/static/generated/*.tex, report/static/figures/*.pdf, report/overleaf_upload.zip | base R |
+| 12 | 12_page_data.R | Builds, from the processed data, exactly the data each view of the interactive report needs, and writes them into the marked data block inside docs/index.html, so the page is rebuilt whenever the data change. | data/processed/coal_receipts_2024.csv; output/tables/q03_..., q05_..., m02_..., m03_..., m04_...; output/style/colors.json; docs/index.html (the page itself) | docs/index.html (the PAGE-DATA block only); documentation/wrangling_log.md (the PAGEDATA block only) | jsonlite |
 <!-- SCRIPTS:END -->
 
 ## AI-use statement
 
-*Written by Trevor at the end of the project.*
+*Written by Trevor (same as Appendix C of the PDF report and the end of the interactive report).*
+
+For my AI assistant, I used Claude (Anthropic). I had Anthropic write me the code that I would run in RStudio. It would help me keep and organize all the documentation. It then built the report tables, and I requested it to choose the model predictors that would fit the best. It also drafted example wording, which I rewrote in my own words. I then checked all of its work by writing my own expectations before each of the analyses, and then running the scripts myself.
+
+The full record of every prompt is in [documentation/prompt_log.md](documentation/prompt_log.md).

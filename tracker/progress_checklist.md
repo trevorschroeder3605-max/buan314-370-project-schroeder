@@ -83,10 +83,12 @@ Ticked only when the checkpoint has actually passed.
 **Part 10. Static report (Overleaf)**
 - [x] LaTeX skeleton (10.1), 2026-12-07: report/static (main.tex, sections with boxes for Trevor's text; all 9 figures and 14 tables numbered, captioned and referred to); scripts/11_report_tables.R builds every table, equation and number command from output files; compiles with no errors (21 pages incl. appendices)
 - [x] Overleaf zip (10.3), 2026-12-07: report/overleaf_upload.zip (38 files, about 880 KB; not in Git; rebuilt by script 11)
-- [ ] Trevor's text in the boxes, then number audit (10.2), compile in Overleaf (10.4), PDF in report/
+- [x] Trevor's text in the boxes (2026-12-16); compiled in Overleaf by Trevor (24 pages), PDF saved as report/static_report.pdf
+- [ ] Number audit (10.2)
 
 **Part 11. Interactive HTML report**
-- [ ] Data export (11.1) · Page (11.2) · Figures rebuilt (11.3) · Explorer (11.4) · Audit (11.5) · Live on GitHub Pages (11.6)
+- [x] Data export (11.1) · Page (11.2) · Figures rebuilt (11.3) · Explorer (11.4) · Audit (11.5), 2026-12-16: docs/index.html (one file, about 330 KB), data written by scripts/12_page_data.R; audit in documentation/interactive_audit.md
+- [ ] Live on GitHub Pages (11.6): Trevor pushes, then Settings → Pages → Deploy from a branch → master, /docs
 
 **Part 12. Presentation**
 - [ ] Storyboard (12.1) · Cue words (12.2) · Hard questions (12.3) · Recorded 18–22 min, link works signed out
@@ -97,7 +99,7 @@ Ticked only when the checkpoint has actually passed.
 ## Final submission checklist (22 items)
 
 **Framing and data**
-- [ ] Three statements in my own words, in the README and both reports
+- [x] Three statements in my own words, in the README and both reports
 - [ ] Scorecard with no fails in documentation/proposal.md
 - [ ] ~500+ rows, 3+ numeric and 2+ categorical variables
 - [ ] Provenance complete, nothing UNVERIFIED
@@ -109,19 +111,19 @@ Ticked only when the checkpoint has actually passed.
 - [ ] Exploration plan: expect + found filled for every row
 - [ ] Correlation matrix as table + heat map
 - [ ] 6+ figures, 4+ chart forms, by scripts, in report and slides
-- [ ] HTML shows the same figures, 3+ interactive
-- [ ] One explorer (2+ controls → chart + summary)
+- [x] HTML shows the same figures, 3+ interactive
+- [x] One explorer (2+ controls → chart + summary)
 - [ ] Both models with equation, interpretation, fit, figures, scenarios
 
 **Reproducibility**
 - [ ] Public GitHub repo, commits spread over time
 - [ ] README: links, run steps, script table, AI-use statement
-- [ ] Fresh-copy test passed
+- [x] Fresh-copy test passed (2026-12-07, 55/55; rerun after scripts 11-12 were added)
 - [ ] Prompt log covers every part, including loops
 - [ ] Postmortem done and linked from README
 
 **The three deliverables**
-- [ ] Static report PDF from Overleaf in report/
+- [x] Static report PDF from Overleaf in report/
 - [ ] Interactive report live on GitHub Pages, works offline
 - [ ] Presentation 18–22 min, ends with postmortem, link works signed out
 - [ ] Slides PDF in presentation/ with the prototyped figures

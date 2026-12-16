@@ -1,6 +1,6 @@
 # Interactive report plan (Prompt 7.5)
 
-Plan only; nothing is built yet. Drafted by the assistant on 2026-12-07 for Trevor to edit.
+Drafted by the assistant on 2026-12-07 for Trevor to edit. **Built 2026-12-16** as docs/index.html, following this plan (all 9 report figures redrawn, fig02/fig09/fig12 interactive, explorer with coal type + purchase group). Audit: documentation/interactive_audit.md.
 
 - **Decision-maker:** the fuel procurement manager at a regulated U.S. electric utility.
 - **Interactive figures (Trevor, 2026-12-07):** fig02 hover + zoom, fig09 hover, fig12 hover. fig05 was tried (groups on/off) and dropped as adding little. Trial notes: `documentation/interaction_trials.md`.

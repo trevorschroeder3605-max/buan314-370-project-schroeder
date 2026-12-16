@@ -26,3 +26,13 @@ One row per cleaning step. Rows before minus rows removed must equal rows after,
 **Row accounting:** raw 36,356 rows, minus 31,228 removed at step 1 (S1), equals 5,128 processed rows. No other step removed rows.
 **Processed file:** data/processed/coal_receipts_2024.csv, 5,128 rows x 33 columns.
 <!-- AUTO:END -->
+
+<!-- PAGEDATA:START -->
+*Written by scripts/12_page_data.R. Do not edit by hand.*
+
+**Page data for the interactive report (docs/index.html).** No rows are removed from the processed file. The page holds:
+- fig02, figm1, figm2: one value per delivery with a cost (5,127 rows), rounded to 3 decimals. The 1 row with no cost is left out, as in the static figures.
+- fig01 and the explorer: counts per $0.25 band from $0 to $10; deliveries above $10 are counted separately, not drawn.
+- fig05, fig06, fig09, fig12, figm3: summaries only (box-plot numbers, medians, correlations with their row counts, probability bands of 0.05), rounded to 3 decimals.
+- Plant and supplier names are businesses, not people; no identifiers of people are included.
+<!-- PAGEDATA:END -->
