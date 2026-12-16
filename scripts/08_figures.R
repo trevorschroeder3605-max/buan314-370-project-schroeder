@@ -9,9 +9,8 @@
 #   fig09  Q9  Monthly median cost by coal type ........... line chart  (3 variables)
 #   fig12  Q12 Correlation matrix ......................... heat map    (12 variables)
 #
-# TITLES ARE PLACEHOLDERS: the course asks for Trevor's own finding sentence as each title.
-# Until he writes them, each title is built from the numbers only (no "because", no causes).
-# Replace the text in the title_* lines below with his sentences.
+# TITLES: each states the figure's finding. Written by the assistant at Trevor's request on 2026-12-16
+# ("you can just make good titles thats fine"); numbers in titles are computed, never typed.
 #
 # Every figure: project style (scripts/07_style.R), codebook labels and units,
 # caption with source and rows shown, PNG + PDF at 6.5 inches wide in output/figures.
@@ -95,8 +94,7 @@ n_in <- tab2$Deliveries[match(levels(dc$coal_type), tab2$`Coal type`)]
 strip2 <- setNames(paste0(levels(dc$coal_type), "\ncorrelation ", sprintf("%.2f", r_in), ", ", n_lab(n_in),
                           ifelse(n_in < 30, " (under 30)", "")), levels(dc$coal_type))
 r_main <- r_in[1:2]
-title_2 <- paste0("Overall correlation of heat and cost is ", sprintf("%.2f", r_heat), "; inside bituminous it is ",
-                  sprintf("%.2f", r_main[1]), " and inside subbituminous ", sprintf("%.2f", r_main[2]))
+title_2 <- paste0("More heat goes with higher cost overall (", sprintf("%.2f", r_heat), "), but only weakly inside each coal type")
 set.seed(314)                                        # draw order only; no randomness in the data shown
 p2 <- ggplot(dc[sample(nrow(dc)), ], aes(x = heat_mmbtu_per_ton, y = cost_per_mmbtu, colour = coal_type)) +
   geom_point(size = 0.9, alpha = 0.4, stroke = 0) +
@@ -123,7 +121,7 @@ tab5 <- aggregate(cost_per_mmbtu ~ coal_type + purchase_group, d5, function(x)
     Q3 = round(quantile(x, .75, names = FALSE), 2)))
 tab5 <- do.call(data.frame, tab5); names(tab5) <- c("Coal type", "Purchase group", "Deliveries", "Q1", "Median", "Q3")
 med5 <- setNames(tab5$Median, paste(tab5$`Coal type`, tab5$`Purchase group`))
-title_5 <- "Spot coal cost more than contract coal for bituminous, less for subbituminous"
+title_5 <- "Spot cost more than contract for bituminous coal but less for subbituminous"
 sub_5 <- paste0("Median $/MMBtu, bituminous: spot ", money(med5["Bituminous Spot"]), " vs contract ", money(med5["Bituminous Contract"]),
                 ". Subbituminous: spot ", money(med5["Subbituminous Spot"]), " vs contract ", money(med5["Subbituminous Contract"]), ".")
 n_lab5 <- data.frame(coal_type = tab5$`Coal type`, purchase_group = tab5$`Purchase group`, label = n_lab(tab5$Deliveries))
@@ -160,9 +158,7 @@ d6$`Coal type` <- droplevels(factor(d6$`Coal type`, levels = order_coal_type))
 d6$`Transport mode` <- factor(d6$`Transport mode`, levels = c("Conveyor", "Rail", "River barge", "Truck"))   # same order in both panels
 hidden6 <- tab6[!(paste(tab6$`Coal type`, tab6$Code) %in% paste(d6$`Coal type`, d6$Code)), ]
 mm <- function(ct, mode) money(d6$Median[d6$`Coal type` == ct & d6$`Transport mode` == mode])
-title_6 <- paste0("Within bituminous: rail ", mm("Bituminous", "Rail"), ", river ", mm("Bituminous", "River barge"), ", truck ",
-                  mm("Bituminous", "Truck"), ". Within subbituminous: conveyor ", mm("Subbituminous", "Conveyor"),
-                  ", rail ", mm("Subbituminous", "Rail"), " (median $/MMBtu)")
+title_6 <- "Within bituminous coal, river barge deliveries cost the least"
 p6 <- ggplot(d6, aes(x = `Transport mode`, y = Median, fill = `Coal type`)) +
   geom_col(width = 0.62) +
   geom_text(aes(label = money(Median)), vjust = -0.5, size = 3.4, colour = "#1a1a1a") +
@@ -189,8 +185,7 @@ tab9 <- aggregate(cost_per_mmbtu ~ coal_type + month, d9, function(x) c(Deliveri
 tab9 <- do.call(data.frame, tab9); names(tab9) <- c("coal_type", "month", "Deliveries", "Median")
 tab9 <- tab9[order(tab9$coal_type, tab9$month), ]
 rng9 <- tapply(tab9$Median, tab9$coal_type, function(x) c(min = min(x), max = max(x)))
-title_9 <- paste0("Monthly median cost moved between ", money(rng9$Bituminous["min"]), " and ", money(rng9$Bituminous["max"]),
-                  " (bituminous) and ", money(rng9$Subbituminous["min"]), " and ", money(rng9$Subbituminous["max"]), " (subbituminous)")
+title_9 <- "Coal prices barely moved month to month in 2024"
 end9 <- tab9[tab9$month == 12, ]
 p9 <- ggplot(tab9, aes(x = month, y = Median, colour = coal_type)) +
   geom_line(linewidth = 0.9) +
@@ -228,8 +223,7 @@ long$r <- m12[cbind(long$row, long$col)]
 long$x <- factor(lab12[v12[long$col]], levels = lab12[-length(lab12)])
 long$y <- factor(lab12[v12[long$row]], levels = rev(lab12[-1]))
 long$label <- ifelse(is.na(long$r), "n/a", sub("^-0\\.00$", "0.00", sprintf("%.2f", long$r)))
-title_12 <- paste0("Moisture (", sprintf("%.2f", m12["moisture_pct", "cost_per_mmbtu"]), ") and heat content (",
-                   sprintf("%.2f", m12["heat_mmbtu_per_ton", "cost_per_mmbtu"]), ") have the strongest correlations with delivered cost")
+title_12 <- "Moisture and heat content track delivered cost most closely"
 tab12 <- data.frame(Variable = unname(lab12[-1]), `Correlation with cost` = round(m12[-1, "cost_per_mmbtu"], 2),
                     `Correlation with above-median` = round(m12[-1, "above_median"], 2),
                     `Rows used (with cost)` = n12[-1, "cost_per_mmbtu"], check.names = FALSE, row.names = NULL)
