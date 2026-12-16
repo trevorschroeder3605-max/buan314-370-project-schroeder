@@ -1,13 +1,19 @@
 \section{Predictive models}\label{sec:models}
-\trevor{The prediction moment (when a purchase is being arranged) and the two problems: the regression problem (delivered cost) and the classification problem (cost above that month's median).}
+Once a purchase is being arranged, this is when both models are made before the invoice. The regression model helps predict the cost in dollars per MMBtu, while the classification predicts if the cost will be higher than the month's median. Both of the models use the same predictors: heat content, ash, transport mode and contract versus spot purchasing. Variables coal type and moisture were left out because both of them move with heat content, correlations above 0.8, which makes their slopes end up being harder to read. Quality metrics are not perfect and are only approximately known when buying, from the contract specification or the mine's typical coal.
 
 \subsection{Model 1: delivered cost}
-\trevor{The target, the predictors and why they were chosen, and the direction you expected for each before fitting.}
-
 The fitted equation (Table~\ref{tab:costmodel}):
 \input{generated/eq_cost}
 \input{generated/tab_cost_model}
-\trevor{One sentence per slope: the change in cost, in dollars per MMBtu, that goes with a one-unit change in the predictor, holding the other predictors fixed. Explain any slope that came out the other way from what you expected. Then how well the model fits (Table~\ref{tab:fit}, Figures~\ref{fig:predactual} and~\ref{fig:errors}).}
+\begin{itemize}
+  \item If we hold the transport mode and purchase type as a fixed constant, we can see the correlation with heat as each additional million Btu per ton of heat increases the cost by \$0.19 more per MMBtu.
+  \item Holding other predictions fixed, we can see that each increase in percentage point of ash goes with an increased price of 0.08 more per MMBtu.
+  \item Comparing river barge against the rail, while holding other variables as fixed, river barge can cost 0.64 cents less, and truck deliveries 0.31 more, and conveyor deliveries 0.59 less.
+  \item Holding all else constant, we can see that spot purchases on average cost \$0.22 less than contract purchases.
+  \item Our current model can only explain 37\% of the variation in the cost, with an average miss of about 1.02 MMBtu.
+\end{itemize}
+
+(Table~\ref{tab:fit}; Figures~\ref{fig:predactual} and~\ref{fig:errors}.)
 
 \begin{figure}[htbp]
 \centering
@@ -22,13 +28,27 @@ The fitted equation (Table~\ref{tab:costmodel}):
 \label{fig:errors}
 \end{figure}
 
-\subsection{Model 2: cost above the monthly median}
-\trevor{The target (1 = above that month's median, 0 = otherwise), the predictors and why, and the direction you expected for each.}
+\subsubsection*{Slopes that differed from my expectations}
+\begin{itemize}
+  \item We see that my prediction for ash was wrong, as ash came out positive with my prediction of it being negative. This is because ash is correlated with coal type. For example, bituminous coal has far more ash, has a correlation of 0.65, and costs more. So we could assume that maybe ash could stand in for coal type in this model, rather than a direct correlation with ash increase in price.
+  \item If we hold coal quality fixed, we can see that river barge actually ended up coming out cheaper than rail, with my prediction being wrong that it would be more expensive. With bituminous coal, the river barge's median was 2.54 versus the more expensive rail median at 3.86.
+  \item I assumed that contract would be cheaper due to the assumption that maintaining stable price would safeguard you from increased market price changes. But the data shows that this is actually wrong. Within subbituminous coal, spot actually cost significantly less, 1.58 versus contract at 2.02. The possibility, I assume, of this difference is that the plants were buying coal in significant quantities when the market prices were lower.
+\end{itemize}
 
+\subsection{Model 2: cost above the monthly median}
 The fitted equation (Table~\ref{tab:lpm}):
 \input{generated/eq_lpm}
 \input{generated/tab_lpm}
-\trevor{One sentence per slope, in percentage points of probability (0.03 = three percentage points), holding the other predictors fixed. Then the classification table (Table~\ref{tab:confusion}), the share classified correctly next to the always-guess-the-majority share, and the share of predictions outside 0 to 1 (Table~\ref{tab:fit}, Figure~\ref{fig:lpm}).}
+\begin{itemize}
+  \item Holding other predictors fixed, we see that each additional million Btu in heat per ton correlates with an increase of 6.9 percentage points higher chance of the price going above the month's median.
+  \item Each additional increase in ash content adds 3.1 percentage points.
+  \item Comparing the transport modes, we can see that all transport modes compared with rail, river barge lowers that chance by 22.4 points, conveyor by 13.9, while truck actually increases it by 12.3.
+  \item Spot purchases reduce the chance by 13.8 percentage points compared to contract purchases.
+  \item The model was able to sort 75.1\% correctly, by counting each prediction of 0.5 or greater as a yes, compared to the 50.1\% from guessing the more common answer.
+  \item 106 predictions, or 2.1\% of the data, came out below 0 or above 1. So we canceled them since real probability can't do that.
+\end{itemize}
+
+(Tables~\ref{tab:confusion} and~\ref{tab:fit}; Figure~\ref{fig:lpm}.)
 
 \input{generated/tab_confusion}
 \input{generated/tab_model_fit}
@@ -41,4 +61,4 @@ The fitted equation (Table~\ref{tab:lpm}):
 
 \subsection{Predictions for three cases}
 \input{generated/tab_scenarios}
-\trevor{Why these three cases matter to the decision-maker, and what Table~\ref{tab:scenarios} predicts for each.}
+We tested 3 different cases against our prediction models to see if our data was correct. Case A, we chose western subbituminous coal to be transported by rail and bought under contract. We predicted the actual cost to be \$2.10 and having a 27\% chance of costing more than the median. Case B, we chose eastern bituminous coal to be transported by river barge and bought spot. We predicted the actual cost to be \$2.65 and having a 42\% chance of costing more than the median. Case C, we chose bituminous coal to be transported by truck and bought under contract. We predicted the actual cost to be \$3.86 and having a 93\% chance of costing more than the median. We can see that all three cases values were within the range of the data. (Table~\ref{tab:scenarios}).

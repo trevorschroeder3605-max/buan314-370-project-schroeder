@@ -1,4 +1,4 @@
 \section{Preparing the data}\label{sec:prep}
-\trevor{The cleaning decisions that matter, each with its reason and its effect on the row count. Refer to Table~\ref{tab:cleaning}; the full log is in Appendix~\ref{app:wrangling}.}
+The only step that ended up removing rows was narrowing it down to only coal at regulated utility plants, which reduced the original data from 36,356 to 5,128. The deliveries that were set to missing were one row with a cost of \$0 and 12 rows with 0\% moisture, since these are both impossible. There were 84 rows that ended up exactly repeating other rows, and 3 different prices that were above a high of \$10. All these were flagged. In Q11, it shows that they didn't really change the results though. Data was grouped, mainly from purchase types, into contract and spot. New contracts count as contracts, and 19 refined and waste coal rows were labeled as other coal. Table~\ref{tab:cleaning} lists every step.
 
 \input{generated/tab_cleaning}

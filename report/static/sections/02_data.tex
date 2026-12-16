@@ -1,4 +1,4 @@
 \section{Data}\label{sec:data}
-\trevor{One paragraph on the source and its provenance \citep{eia923}; what one row is; size and coverage (\RowsRaw{} raw rows, \RowsProcessed{} after cleaning). Refer to Table~\ref{tab:variables}.}
+The data were obtained from the U.S. Energy Information Administration (EIA) Form EIA-923, Schedule 2 (Fuel Receipts and Costs), using the final 2024 release published on the EIA website \citep{eia923}. It's public domain and is kept unchanged in the repository with recorded checksums. The original raw sheet of data has 36,356 different rows covering every type of fuel received by U.S. power plants. Narrowing it down to only coal leaves 5,128 rows. Each row shows one coal delivery to a singular plant in 1 month from a singular supplier and a singular purchase type. It records the cost, heat, moisture, ash, sulfur, transport mode, and the supplier and mine. Table~\ref{tab:variables} lists the key variables.
 
 \input{generated/tab_variables}

@@ -1,5 +1,5 @@
 \section{Exploratory analysis}\label{sec:eda}
-\trevor{One or two sentences on how this section is organized (by the twelve sub-questions).}
+In this section, we will answer 12 questions in order. The first question is what prices look like, then how they are different by coal type, coal quality, purchase type, shipping, supplier, month and state. And then to wrap everything up, we will look how numeric variables move together with price.
 
 \subsection{What delivered prices look like (Q1)}
 \begin{figure}[htbp]
@@ -8,7 +8,7 @@
 \caption{Delivered cost of coal per delivery, 2024, stacked by coal type. Rows: \RowsWithCost{} deliveries.}
 \label{fig:costdist}
 \end{figure}
-\trevor{What Figure~\ref{fig:costdist} shows, with numbers (your ``What I found'' for Q1).}
+The delivered price that I found across does vary but not as significant as I thought. The median delivery price was \$2.35 per million Btu, and over half of the records fell in a range of 1.84 to 3.33 so the guess I had of 2 to 3 dollars was fairly close. Since there is a decently significant long tail of expensive order the mean of 2.73 sits above the median price. This is because 347 of the order were priced over \$5 with some even exceeding 10 and the highest being 24.12 which is a massive outlier from the median of 2.35. When we compared the histograms of the subbituminous and bituminous (Figure~\ref{fig:costdist}) we see that the bituminous spread is much greater at 2 to 7 dollars.
 
 \subsection{Price and coal quality (Q2)}
 \begin{figure}[htbp]
@@ -17,11 +17,11 @@
 \caption{Delivered cost against heat content, one panel per coal type. Each panel heading gives that coal type's correlation and row count.}
 \label{fig:heat}
 \end{figure}
-\trevor{What Figure~\ref{fig:heat} shows, with numbers (Q2).}
+As we can see the price correlation of heat and moisture did go as I expected but I was wrong on my prediction with ash. First we sorted the deliveries into fifths causing observation batch sizes of 1,025. The lowest fifth the median cost is 1.74 while the highest is 3.55, and falls from \$3.59 in the driest fifth to \$1.72 in the wettest (correlations 0.52 and $-$0.56). The ash went a different direction than my guess, The highest ash content fifth had a median cost of 3.5 while the lowest 1.99. I found that most of the heat patterns has a stronger correlation between coal types rather than ash content. Inside bituminous coal the correlation between heat and cost is only 0.14 (2,520 deliveries), and inside subbituminous it is 0.36 (2,495 deliveries), as Figure~\ref{fig:heat} shows.
 
 \subsection{Price by coal type (Q3)}
 \input{generated/tab_coal_type}
-\trevor{What Table~\ref{tab:coaltype} shows, with numbers (Q3).}
+The gap that I expected between coal types with my prediction being seeing significant change between western and eastern is rather a difference in Bituminous and Subbituminous. Bit coal had a median of 3.21 per MMBtu across 2520 observations while Sub had a median of 1.96 across 2495. The other coal types, Lignite sat close to Subs median at 2.07 with 93 observations and all other coal types had too few observations to make claims on the observations (Table~\ref{tab:coaltype}).
 
 \subsection{Contract and spot purchases (Q4 and Q5)}
 \begin{figure}[htbp]
@@ -31,7 +31,9 @@
 \label{fig:contractspot}
 \end{figure}
 \input{generated/tab_contract_spot}
-\trevor{What Figure~\ref{fig:contractspot} and Table~\ref{tab:contractspot} show, with numbers (Q4 and Q5).}
+I expected a significant gap with spot being much higher, though I wasn't wrong the gap was not as significant as I guessed. The median contract delivery was \$2.37 (4,623 deliveries) and the median spot delivery was \$2.20 (504 deliveries), this shows that spot was .17 cheaper than contract. Though contracts were steadier on average the spot was cheaper, the correlation between spot buying and cost is only $-$0.02 (Figure~\ref{fig:contractspot}).
+
+Though my original guess that the spot prices would differ between the coal types didn't hold we did see some change. For subbituminous coal, spot cost less (\$1.58 vs. \$2.02; 241 vs. 2,254). For bituminous coal, spot cost more than contract (\$3.57 vs. \$3.15; 263 vs. 2,257 deliveries).  My guess is that the coal market was decently constant over the 2024 year and maybe we would have seen more variation in other years (Table~\ref{tab:contractspot}).
 
 \subsection{Price by transport mode (Q6 and Q7)}
 \begin{figure}[htbp]
@@ -41,10 +43,12 @@
 \label{fig:transport}
 \end{figure}
 \input{generated/tab_coal_by_mode}
-\trevor{What Figure~\ref{fig:transport} and Table~\ref{tab:coalbymode} show, with numbers (Q6 and Q7).}
+My guess that the conveyor would be the cheapest did hold up with the median cost being 1.67 from 118 observations, and the rest being rail (\$2.27, 3,567), river barge (\$2.54, 1,070) and truck (\$3.52, 350). The one thing that I didn't count for would be that each mode would carry different types of coal. To account for this I compared the different modes with the different coal types seen in (Figure~\ref{fig:transport}). Inside bituminous coal, rail was the most expensive (\$3.86, 1,135 deliveries), above truck (\$3.59, 281) and river barge (\$2.54, 1,070). Inside subbituminous coal, conveyor (\$1.22, 71) was cheaper than rail (\$1.96, 2,408). We see that part of the gap we are seeing isn't so much rail vs truck but rather coal type.
+
+The first guess that I had was wrong as we see that conveyor was only used 118 times out of 5128 deliveries which comes out to only 2.3\%. My guess that rail transportation would be significant was correct on the other hand with 96.5\% of subbituminous deliveries (2,409 of 2,496) and 45\% of bituminous deliveries (1,135 of 2,520). The rest of the observations were done by truck and river barge which I did not expect (Table~\ref{tab:coalbymode}).
 
 \subsection{Suppliers (Q8)}
-\trevor{What the supplier table shows, with numbers (Q8). The full table is in the repository (output/tables/q08\_price\_by\_supplier.csv); say whether you want a short version here.}
+There was a total of 26 suppliers that had at least 30 deliveries or more. Among the suppliers the bituminous suppliers: Pocahontas Sales \& Logistics (\$6.69, 32 deliveries), Central Coal (\$5.03, 93) and Blackhawk Mining (\$4.66, 92) remained the highest medians. On the other side the subbituminous suppliers: Buckskin (\$1.58, 73), Bluegrass Commodities (\$1.71, 283) and Thunder Basin (\$1.76, 40) had the lowest medians. There was one significant supplier that stands out, Foresight Coal Sales sold bituminous coal at a \$1.86 median across 125 deliveries which is very close to being as cheap as the subbituminous suppliers.
 
 \subsection{Price across 2024 (Q9)}
 \begin{figure}[htbp]
@@ -53,14 +57,14 @@
 \caption{Monthly median delivered cost for bituminous and subbituminous coal, 2024.}
 \label{fig:monthly}
 \end{figure}
-\trevor{What Figure~\ref{fig:monthly} shows, with numbers (Q9).}
+The prices seemed steady throughout the year 2024. We saw a peak in February at 3.44 dollars with the lowest being in October. My original guess that it would be higher in the winter wasn't entirely wrong with Subbituminous being highest in January and February (about \$2.06) and lowest in May and November (\$1.88). Though December wasn't higher than the fall months so it wasn't entirely right either (Figure~\ref{fig:monthly}).
 
 \subsection{Where plants pay the most and least (Q10)}
-\trevor{What the state table shows, with numbers (Q10). The full table is in the repository (output/tables/q10\_price\_by\_state.csv); say whether you want a short version here.}
+We did see some significant variance among the states, with my original assumption being correct. The lowest median states being Wyoming (\$1.22, 163 deliveries), Nebraska (\$1.34, 197) and Kansas (\$1.58, 149) which are all located closer to the subbituminous mining region. The states with the highest median were in Nevada (\$4.62, 36), North Carolina (\$4.53, 235) and South Carolina (\$3.96, 227) which are farther in distance as well. Some states were left out due to them having less than 30 observations (VA, AK, NM, SD).
 
 \subsection{Unusual and missing values (Q11)}
 \input{generated/tab_sensitivity}
-\trevor{What Table~\ref{tab:sensitivity} shows, with numbers (Q11).}
+Both the duplicates and the extreme prices did not change the answers as we thought. We see that keeping the 84 exact copies only moved the median from \$2.35 to \$2.346, as well as only moving the bituminous median from 3.21 to 3.23. This just shows that my original guess was wrong. We also left out 3 prices that were above our cutoff of \$10, which didn't have any drastic changes to the median and barely strengthened the heat correlation from 0.52 to 0.54. So my guess was correct in the sense that the extreme points wouldn't affect our data that much (Table~\ref{tab:sensitivity}).
 
 \subsection{What moves with price: the correlation matrix (Q12)}
 \begin{figure}[htbp]
@@ -70,4 +74,4 @@
 \label{fig:heatmap}
 \end{figure}
 \input{generated/tab_correlations}
-\trevor{What Figure~\ref{fig:heatmap} and Table~\ref{tab:correlations} show: the two or three variables most strongly related to each target, with numbers (Q12).}
+As we look at the correlations, you can see here that moisture at $-$0.56 and heat content at 0.52 had the strongest correlations with the cost. My guess was that heat content would have the highest correlation with cost, which is almost true in this sense, but not as correlated as moisture. So my guess is technically wrong. We were not able to draw a correlation with the transport mode because it is a categorical variable, but we can see some difference in the price changing from change in transport mode. The weakest correlation we can see, which I didn't assume would be the weakest, was the spot buying, which should only have a $-$0.02 correlation (Figure~\ref{fig:heatmap}, Table~\ref{tab:correlations}).

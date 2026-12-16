@@ -1,3 +1,13 @@
 \section*{Executive summary}
 \addcontentsline{toc}{section}{Executive summary}
-\trevor{At most 250 words. The problem; the data (\citet{eia923}, \RowsProcessed{} coal deliveries); your three main findings, each with a number; what the two models can and cannot predict; what you recommend. Use the number commands (for example \textbackslash CostMedian) instead of typing numbers.}
+In 2024, regulated U.S. utility companies spent significant amounts on coal, and procurement managers have three main levers: what type of coal to buy, how the coal will be transported, and whether to buy at the spot price or come up with contracts. We gathered our data by using the Energy Information Administration's EIA-923 fuel receipts, which covers 5,128 coal deliveries.
+
+\begin{enumerate}
+  \item The most important lever is what type of coal they are buying. Bituminous coal had a median at \$3.21 per MMBtu versus subbituminous coal that had a median of 1.96.
+  \item The second most drastic lever is how the coal is shipped. With bituminous coal, river barge costs were lower at 2.54 than rail at 3.86.
+  \item There is no significant difference between contract or spot prices, with a correlation of $-$0.02. Spot costs more for bituminous but less for subbituminous.
+\end{enumerate}
+
+If we fit a regression using heat, ash, and transport mode, as well as purchase type, we can explain 37\% of the variation with an average error of \$1.02. Model 2 is able to sort 75\% of deliveries correctly as above or below the monthly median. If we were to guess this, we would guess about 50\% correct. Both models were judged and fitted to the data, so they describe 2024 and are not able to prove they will forecast well.
+
+My recommendation would be to compare prices using the same coal type and shipment mode, and to test delivered cost quotes for river against rail before renewing bituminous contracts.
