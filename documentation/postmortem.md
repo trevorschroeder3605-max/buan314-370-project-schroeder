@@ -4,23 +4,25 @@ Written by Trevor, in his own words, after the reports are finished and before r
 
 ## Task table
 
+*Ratings by Trevor. Evidence: entry numbers and dates from documentation/prompt_log.md.*
+
 | Task | Rating | Evidence (moment from the prompt log) | What I had to supply or catch |
 | --- | --- | --- | --- |
-| Brainstorming research questions | | | |
-| Refining the problem statements | | | |
-| Searching for data | | | |
-| Checking data viability | | | |
-| Collecting data and recording provenance | | | |
-| Cleaning and preprocessing | | | |
-| Building the codebook | | | |
-| Exploratory analysis | | | |
-| Prototyping the visualizations | | | |
-| The interactive HTML report | | | |
-| Regression models | | | |
-| Version control and GitHub | | | |
-| The replication package | | | |
-| The static report in LaTeX | | | |
-| Preparing the presentation | | | |
+| Brainstorming research questions | Strong partner | #7–9 (2026-11-18): first ideas (single-bid contracts, Commodity Flow Survey) had no clear buyer; I asked "ya but what problem is this solving" and it agreed; on "more ideas please. i want it to be a very real problem" it proposed EIA-923, which became the project. | The procurement focus, and pushing back until there was a real buyer behind the data. |
+| Refining the problem statements | Strong partner | #10 (11-18) drafted statements; #27–29 (11-30, 12-02) recommended the "what drives the price" framing, which I adopted; final statements rewritten in my own words (#72, 12-16). | Choosing the framing and writing the final three statements myself. |
+| Searching for data | Strong partner | #2 (11-16): its downloads were blocked, so it checked publishers' pages and found two dead ends (USAID site offline, California data only 2012–2015); #9 (11-18) found EIA-923. | Downloading the EIA spreadsheets myself (#15). |
+| Checking data viability | Strong partner | #13 (2026-11-23): it searched all 38 pages of the instructions and found no rule against using one year; #26 (11-30): asked to find the license, it found EIA's public-domain page and the scorecard's License check became a pass. | Asking whether one year was allowed and asking it to find the license; deciding on 2024 only. |
+| Collecting data and recording provenance | Strong partner | #37 (2026-12-02): it found the file address and both release dates and wrote 01_get_data.R, which checks every file's checksum (all 3 matched); #40 it resolved the three UNVERIFIED items by searching my Downloads. | Running the script line by line (#38) and pointing it to where I had downloaded the files. |
+| Cleaning and preprocessing | Strong partner | #43 (12-02): the audit found 84 exact copies and 574 contract dates not in MMYY form; #45 I told it to decide by the professor's rules (it changed P3 to keep the row); #47 the script stopped (675 vs 676 supplier changes) and I said "error figure out what went wrong". | Telling it to follow the course rules for every cleaning decision; reporting the error. |
+| Building the codebook | Useful with supervision | #49 (12-02): after the codebook ran, it found two errors in its own codebook (a wrong label on contract_exp_mmyy; 1 row rounding to 0.0% missing) and fixed them; #50 all 31 validation tests passed. | Running the scripts and sending the results back. |
+| Exploratory analysis | Useful with supervision | #52 (12-02): I wrote my own expectations for each question before any results; #59 I asked to "run the code myself and check it" and ran Q12 in RStudio (0 of 28 pairs changed). | My expectations before seeing results; checking Q12 myself. |
+| Prototyping the visualizations | Strong partner | #61 (12-07): it found stray scratch commands saved into two scripts and restored them; #62 I picked which interactions to try and it fixed fig01, fig02 and fig06; #71 I left the figure titles to it. | Choosing which interactions to test; deciding which figures were interactive. |
+| The interactive HTML report | Left more to be desired | #63 (2026-12-07): I said "okay thats good" and it took that as keeping all three tried interactions, including fig05, which the trials had shown adds little; I had to choose fig09 as the third interactive figure (#64), and the page itself was not built until the last day (#74–77). | Choosing fig09, keeping all 5,127 dots, and picking the explorer controls. |
+| Regression models | Useful with supervision | #65 (12-07): I said "do number 1 for me" and it chose the predictors, keeping every transport category, including Other water with 2 rows (slope +6.94, flagged under 30 rows). | My expected direction for each slope before fitting; later, seeing that the small groups should have been dropped. |
+| Version control and GitHub | Left more to be desired | #34 (12-02): it caught that Git was set up with a placeholder email before the first commit; #55 Push was greyed out because an old window was open; #75 (12-16) it couldn't push from its own shell. | Making the GitHub account and token; clicking Push myself. |
+| The replication package | Left more to be desired | #66–67 (2026-12-07): the fresh-copy test it wrote first passed 55/55 even though the downloaded copy already held the outputs, so it would have passed if nothing was rebuilt; the test had to be rewritten and rerun (#68: 49 outputs removed, 55/55). | Running both fresh-copy tests on my Mac. |
+| The static report in LaTeX | Useful with supervision | #69 (12-07) skeleton with boxes for my text; #72 (12-16) my workbook text went in, compiled with no errors; #77 I compiled it in Overleaf myself. | All the report text in my own words; compiling in Overleaf. |
+| Preparing the presentation | N/A (not required) | #78 (12-16): the presentation was dropped for me, so there is no record. | n/a |
 
 ## Six short answers (500–800 words total)
 
