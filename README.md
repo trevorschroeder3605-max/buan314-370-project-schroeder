@@ -6,7 +6,6 @@
 | --- | --- |
 | Static report (PDF) | [report/static_report.pdf](report/static_report.pdf) |
 | Interactive report | https://trevorschroeder3605-max.github.io/buan314-370-project-schroeder/ (source: [docs/index.html](docs/index.html)) |
-| Recorded presentation | *added at Part 12* |
 | Repository | https://github.com/trevorschroeder3605-max/buan314-370-project-schroeder |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
@@ -56,7 +55,6 @@ To check that a fresh download reproduces every output, run `source("scripts/fre
 | documentation/ | Proposal, provenance, audit, cleaning plan, codebook, wrangling log, validation, exploration plan, model plan and results, figure review, interactive plan, software versions, prompt log, postmortem |
 | report/ | `static_report.pdf` (compiled in Overleaf); `static/` holds the LaTeX source |
 | docs/ | The interactive report (`index.html`), served by GitHub Pages |
-| presentation/ | Slides (PDF) and the link to the recording |
 | tracker/ | Working trackers: progress checklist, charts list, findings, decisions, open questions |
 
 ## Scripts

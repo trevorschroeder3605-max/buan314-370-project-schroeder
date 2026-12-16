@@ -91,7 +91,7 @@ Ticked only when the checkpoint has actually passed.
 - [ ] Live on GitHub Pages (11.6): Trevor pushes, then Settings → Pages → Deploy from a branch → master, /docs
 
 **Part 12. Presentation**
-- [ ] Storyboard (12.1) · Cue words (12.2) · Hard questions (12.3) · Recorded 18–22 min, link works signed out
+- Not required: Trevor reports the presentation part has been dropped for him (2026-12-16)
 
 **Part 13. Postmortem**
 - [ ] Evidence tally (13.1) · Task table + six answers in my words · Tested against the record (13.2)
@@ -110,7 +110,7 @@ Ticked only when the checkpoint has actually passed.
 **Analysis, figures and models**
 - [ ] Exploration plan: expect + found filled for every row
 - [ ] Correlation matrix as table + heat map
-- [ ] 6+ figures, 4+ chart forms, by scripts, in report and slides
+- [ ] 6+ figures, 4+ chart forms, by scripts, in both reports (slides not required)
 - [x] HTML shows the same figures, 3+ interactive
 - [x] One explorer (2+ controls → chart + summary)
 - [ ] Both models with equation, interpretation, fit, figures, scenarios
@@ -125,5 +125,5 @@ Ticked only when the checkpoint has actually passed.
 **The three deliverables**
 - [x] Static report PDF from Overleaf in report/
 - [ ] Interactive report live on GitHub Pages, works offline
-- [ ] Presentation 18–22 min, ends with postmortem, link works signed out
-- [ ] Slides PDF in presentation/ with the prototyped figures
+- ~~Presentation 18–22 min, ends with postmortem, link works signed out~~ (not required, 2026-12-16)
+- ~~Slides PDF in presentation/ with the prototyped figures~~ (not required, 2026-12-16)
